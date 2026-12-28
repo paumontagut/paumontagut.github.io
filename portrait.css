@@ -1,0 +1,11 @@
+/* Original Flow framing */
+
+.silhouette rect{display:none}
+[data-tone=mono] .silhouette .source{filter:grayscale(1) contrast(1.05) brightness(1.05)}
+[data-tone=ambar] .silhouette .source{filter:saturate(.77) contrast(1.06) brightness(.98)}
+[data-tone=ambar] .silhouette .warm{display:block;mix-blend-mode:soft-light}
+[data-tone=ambar] .silhouette .rim{display:block;mix-blend-mode:screen;opacity:.24}
+[data-tone=cobre] .silhouette .source{filter:saturate(.46) contrast(1.12) brightness(.94)}
+[data-tone=cobre] .silhouette .shade{display:block;mix-blend-mode:multiply}
+[data-tone=cobre] .silhouette .warm{display:block;mix-blend-mode:soft-light}
+[data-tone=cobre] .silhouette .rim{display:block;mix-blend-mode:screen;opacity:.92}
