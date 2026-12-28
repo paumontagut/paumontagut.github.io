@@ -209,16 +209,17 @@
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='60' r='60' fill='%23ffffff'/%3E%3Crect x='40.4' y='33.4' width='5.6' height='56' fill='%23111111'/%3E%3Ccircle cx='60' cy='50.2' r='16.8' fill='none' stroke='%23111111' stroke-width='5.6'/%3E%3C/svg%3E">
     <link rel="stylesheet" href="base.css?v=3.3">
-    <link rel="stylesheet" href="portfolio.css?v=1.4">
-    <link rel="stylesheet" href="edition.css">
-    <link rel="stylesheet" href="continuum.css?v=flow4">
+    <link rel="stylesheet" href="portfolio.css?v=1.5">
+    <link rel="stylesheet" href="edition.css?v=1.5">
+    <link rel="stylesheet" href="continuum.css?v=1.5">
     <link rel="stylesheet" href="portrait.css?v=1.3">
     <link rel="stylesheet" href="mobile.css?v=1.3">
+    <link rel="stylesheet" href="type.css?v=1.5">
     <script>document.documentElement.classList.remove('static-nav');</script>
     <script defer onerror="document.documentElement.classList.add('static-nav')" src="portfolio.js?v=1.3.1"></script>
     <script defer src="demo.js?v=3.1"></script>
     <script defer src="projects.js"></script>
-    <script defer src="edition.js?v=flow2"></script>
+    <script defer src="edition.js?v=1.5"></script>
     <script defer src="continuum.js?v=flow4"></script>
 </head>
 <body>
@@ -460,20 +461,31 @@
                 </figure>
             </article>
 
-            <div class="pair">
-                <article class="detail">
-                    <img loading="lazy" src="uji-robotics-team.webp" width="1200" height="960" alt="Pau presenting the UJI rover with a microphone in hand">
+            <article class="project-line" id="uji-rover">
+                <div class="project-text">
                     <h4>UJI Robotics Team<span class="dot">.</span></h4>
-                    <p>We took second place at CEABOT in 2022 and won the ASTI Challenge in 2023. Our next project was a rover for the European Rover Challenge.</p>
-                    <a class="read-link" href="https://ruvid.org/uji-robotics-team-presenta-sus-proyectos-para-2025-entre-los-que-destaca-el-prototipo-de-robot-para-competir-european-rover-challenge/">See the rover</a>
-                </article>
-                <article class="detail">
-                    <img loading="lazy" src="premis-talent-2023.webp" width="1200" height="800" alt="Our team receiving the Premis Talent award for the aquatic robot project">
+                    <p>We took second place at CEABOT in 2022 and won the ASTI Challenge in 2023.</p>
+                    <p>Our next project was a rover for the European Rover Challenge.</p>
+                    <div class="read-links"><a target="_blank" rel="noopener noreferrer" href="https://ruvid.org/uji-robotics-team-presenta-sus-proyectos-para-2025-entre-los-que-destaca-el-prototipo-de-robot-para-competir-european-rover-challenge/">See the rover</a></div>
+                </div>
+                <figure class="detail">
+                    <div class="project-photo"><img loading="lazy" src="uji-robotics-team.webp" width="1200" height="960" alt="Pau presenting the UJI rover with a microphone in hand"></div>
+                    <figcaption>Rover presentation<span>2025</span></figcaption>
+                </figure>
+            </article>
+
+            <article class="project-line" id="aquatic-robot">
+                <div class="project-text">
                     <h4>Aquatic waste collection<span class="dot">.</span></h4>
-                    <p>Our team designed an autonomous robot that uses computer vision to locate and collect floating waste. The project won a Premis Talent award in Castelló in 2023.</p>
-                    <a class="read-link" href="https://es.linkedin.com/posts/paumontagutbofi_our-marine-decontamination-aquatic-robot-activity-7070361365240066048-zXIl">Read about the award</a>
-                </article>
-            </div>
+                    <p>Our team designed an autonomous robot that uses computer vision to locate and collect floating waste.</p>
+                    <p>The project won a Premis Talent award in Castelló in 2023.</p>
+                    <div class="read-links"><a target="_blank" rel="noopener noreferrer" href="https://es.linkedin.com/posts/paumontagutbofi_our-marine-decontamination-aquatic-robot-activity-7070361365240066048-zXIl">Read about the award</a></div>
+                </div>
+                <figure class="detail">
+                    <div class="project-photo"><img loading="lazy" src="premis-talent-2023.webp" width="1200" height="800" alt="Our team receiving the Premis Talent award for the aquatic robot project"></div>
+                    <figcaption>Premis Talent, Castelló<span>2023</span></figcaption>
+                </figure>
+            </article>
         </div>
     </div>
 </section>

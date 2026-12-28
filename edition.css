@@ -28,9 +28,9 @@ html:root nav.at-top:not(.nav-open){background:transparent;border-color:transpar
 .minititle:before{content:'';height:1px;width:3.3em;background:var(--accent)}
 .section-label[data-index]:before{content:attr(data-index) ' / ';color:var(--accent)}
 section em{font-style:normal}
-.portrait,.pair article,.paper-item,.contact-grid,.archive-year{position:relative}
-.pair img,.portrait img,.photo-view img{transition:filter .6s,scale .6s}
-@media(hover:hover){.pair article:hover img,.portrait img:hover,.photo-view:hover img{scale:1.027}}
+.portrait,.paper-item,.contact-grid,.archive-year{position:relative}
+.project-photo img,.portrait img,.photo-view img{transition:filter .6s,scale .6s}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.project-photo:hover img,.portrait img:hover,.photo-view:hover img{scale:1.027}}
 footer{padding-bottom:90px}
 @media(max-width:700px){
  .nav-inner,nav.scrolled .nav-inner{height:56px}.nav-name{font-size:22px}

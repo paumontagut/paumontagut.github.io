@@ -1,0 +1,188 @@
+/* Type scales with the reader's preferences and the available screen width.
+   The editorial columns stop growing at 1180px, so their type is capped too. */
+:root {
+    --copy: clamp(1.03125rem, .985rem + .19vw, 1.15625rem);
+    --ui: clamp(.9375rem, .895rem + .14vw, 1.0625rem);
+    --caption: clamp(.875rem, .84rem + .115vw, .96875rem);
+    --intro: clamp(1rem, .925rem + .31vw, 1.25rem);
+    --heading: clamp(2.375rem, 1.56rem + 3.8vw, 5.5rem);
+    --subheading: clamp(1.8125rem, 1.23rem + 2.43vw, 3.625rem);
+    --item: clamp(1.3125rem, 1.09rem + .85vw, 1.9375rem);
+}
+body {font-kerning:normal}
+h2,h3,h4 {overflow-wrap:anywhere}
+main p,dd,figcaption,.contact-card-value,.footer-links {overflow-wrap:anywhere}
+.about-text p,.project-text p,.result-copy,.history p,.research-intro,.news-card-excerpt {
+    font-size:var(--copy);line-height:1.6;letter-spacing:-.011em;text-wrap:pretty
+}
+.about-text p,.project-text p,.news-card-excerpt {max-width:65ch}
+.section-label,.specialty {font-size:var(--intro);line-height:1.4}
+.about-pair #about-title,.project-text h4 {
+    font-size:var(--subheading);line-height:1.09;letter-spacing:-.048em;text-wrap:balance
+}
+.history h3,.recognition h3 {font-size:var(--item);line-height:1.2}
+.history dd,.recognition span {font-size:var(--copy);line-height:1.45}
+.history small,.paper-authors,.paper-venue,.thesis-grade,.hsr-credit {
+    font-size:var(--ui);line-height:1.52
+}
+.history dt,.recognition time,.paper-year,.quote-section cite,figcaption,#drag-help,
+.footnote,.counter,.news-strip-source,.news-strip-date,.news-card-source,.news-card-date,
+.footer-text,.footer-links a,.to-top {
+    font-size:var(--caption);line-height:1.45
+}
+.read-links a,.paper-links a,.news-strip-all,.years a,.news-card-arrow,.voice-play,.cloud-actions button {
+    font-size:var(--ui);line-height:1.4
+}
+#projects-title,#papers-title,.news-strip-head .section-title {
+    font-size:var(--heading);line-height:1.065;text-wrap:balance
+}
+#projects-title {letter-spacing:-.056em}
+#projects .stage-head h3,.result h4 {
+    font-size:clamp(1.75rem,1.31rem + 1.8vw,3rem);line-height:1.12;text-wrap:balance
+}
+#other-title {font-size:clamp(1.5rem,1.17rem + 1vw,2.125rem)}
+.paper-content h3,.archive .news-card-title {font-size:var(--item);line-height:1.19;letter-spacing:-.036em}
+.archive .news-card-title {font-size:clamp(1.36rem,1.09rem + 1.05vw,2.1875rem)}
+.archive-year h2 {font-size:clamp(2rem,1.5rem + 2.6vw,4.125rem);line-height:1.1}
+.archive-head h1 {font-size:clamp(3.75rem,2rem + 6vw,8.5rem)}
+.news-strip-title {font-size:clamp(1rem,.95rem + .19vw,1.125rem);line-height:1.36}
+.news-strip-head,.archive-head,.years,.footer-inner,.controls,.lenses,.cloud-actions {flex-wrap:wrap}
+.news-strip-head {row-gap:.3rem}
+.news-strip-item {flex-basis:clamp(16rem,26vw,20rem);max-width:calc(100vw - 2 * var(--edge))}
+.news-card,.news-strip-card,.project-text,.project-line figure,.history>div,.about-pair>div {min-width:0}
+#contact .section-title {font-size:clamp(3rem,1.65rem + 6.3vw,8.75rem);line-height:1.08}
+#contact .section-subtitle {font-size:clamp(1.0625rem,.955rem + .435vw,1.375rem);line-height:1.5}
+.contact-card-label {font-size:clamp(.78125rem,.74rem + .12vw,.875rem);letter-spacing:.055em}
+.contact-card-value {font-size:clamp(.9375rem,.9rem + .16vw,1.0625rem)}
+.email-card .contact-card-value {font-size:clamp(1rem,.95rem + .2vw,1.125rem)}
+.quote-section blockquote {font-size:clamp(1.4375rem,1rem + 1.24vw,2.625rem);line-height:1.26}
+.basebar a {font-size:var(--ui)}
+.connect,.basebar {flex-wrap:wrap;row-gap:0}
+.controls,.chapters button {font-size:var(--ui)}
+.lenses {row-gap:0}
+.counter {margin-left:auto}
+.voice {width:100%;min-width:0;grid-template-columns:minmax(0,1fr);height:auto;padding:clamp(1.3rem,3vw,2.5rem);align-content:center}
+.voice-inner {min-width:0;margin-bottom:3.25rem}
+#sample {font-size:clamp(1.4rem,1.08rem + 1.1vw,2.3125rem);line-height:1.18}
+.voice-play {left:clamp(1.3rem,3vw,2.5rem)}
+@media(min-width:701px){
+    .nav-links a {font-size:var(--ui)}
+    .opening p {font-size:clamp(1.15rem,.84rem + .75vw,1.875rem)}
+    .flow .opening h1 {max-width:100%}
+    .nav-links,nav.scrolled .nav-links {gap:clamp(1rem,3vw,3.75rem)}
+}
+@media(min-width:975px){
+    #papers-title {font-size:clamp(2.75rem,1.4rem + 3.35vw,4.625rem)}
+}
+@media(max-width:700px){
+    .flow nav .nav-links li a {font-size:clamp(2rem, min(1.38rem + 4.1vw,5.4svh),3rem);line-height:1.12}
+    .opening .specialty,.section-label {font-size:var(--ui)}
+    .opening .headline p {font-size:clamp(1.0625rem,.85rem + 1.1vw,1.375rem)}
+    .opening .basebar a {font-size:var(--caption)}
+    .opening .basebar .jump {gap:5px}
+    .news-strip-head .section-title {font-size:clamp(1.6875rem,1.05rem + 3.34vw,2.875rem)}
+    .controls,.chapters button {font-size:var(--caption)}
+    .lenses {column-gap:clamp(.65rem,3.6vw,1.6rem)}
+    .news-card-excerpt {line-height:1.54}
+    .archive .news-card-title {text-wrap:pretty}
+    .contact-grid {gap:clamp(.6rem,2.75vw,1rem)}
+}
+@media(max-width:535px){
+    .contact-card:not(.email-card) {padding-inline:clamp(.6rem,3vw,.95rem)}
+    .contact-card-value {font-size:clamp(.875rem,.69rem + .91vw,.965rem)}
+    .email-card .contact-card-value {font-size:clamp(.875rem,.625rem + 1.52vw,1rem)}
+}
+@media(max-width:370px){
+    .opening .headline p {font-size:1rem}
+    .opening .basebar .jump svg {width:15px}
+    .connect {column-gap:10px}
+    .lenses {column-gap:.6rem}
+    .email-link {padding-left:.6rem;gap:.45rem}
+    .contact-card-value {font-size:.95rem}
+    .email-card .contact-card-value {font-size:.875rem}
+}
+@media(max-height:525px) and (min-aspect-ratio:3/2){
+    .opening .headline p {font-size:1rem}
+    .opening .specialty,.opening .basebar a {font-size:var(--caption)}
+}
+@media(max-height:500px) and (max-width:700px){
+    .flow nav .nav-links li a {font-size:1.625rem}
+}
+/* Adapt to a larger default font independently of device breakpoints. */
+.nav-name {flex:none}
+.nav-links {min-width:0}
+.flow .opening, .history, .recognition, .contact-section .section-inner, footer, .archive-head, .other-projects, .about-section .section-inner, .nav-inner {
+    container-type:inline-size
+}
+.nav-inner {container-name:navigation}
+@container navigation (max-width:24rem) {
+    @media(min-width:701px) {
+        .nav-links,nav.scrolled .nav-links {gap:1.55vw}
+        .nav-links a {font-size:.84rem}
+    }
+}
+@container (max-width:36rem) {
+    .history,.recognition ul,.about-pair {grid-template-columns:minmax(0,1fr)}
+    .recognition ul {grid-auto-flow:row;grid-template-rows:none}
+    .about-pair .portrait {order:0}
+    .other-projects .project-line {grid-template-columns:minmax(0,1fr)}
+    .other-projects .project-line:nth-of-type(even) :is(.project-text,figure) {grid-column:auto;grid-row:auto}
+}
+@container (max-width:24rem) {
+    .history dl>div,.recognition li {grid-template-columns:4.7rem minmax(0,1fr)}
+}
+@container (width < 17rem) {
+    .history dl>div,.recognition li {grid-template-columns:minmax(0,1fr);gap:.15rem}
+    .contact-grid {grid-template-columns:minmax(0,1fr)}
+    .footer-inner {display:flex;flex-direction:column;align-items:center}
+    .footer-inner>* {min-width:0;max-width:100%;text-align:center}
+    .footer-links {order:-1}
+    .archive-head h1 {font-size:min(3.75rem,30cqi)}
+    .years {max-width:100%}
+}
+@container (max-width:19rem) {
+    .contact-grid {grid-template-columns:minmax(0,1fr)}
+    .contact-card:not(.email-card) {flex-direction:row;align-items:center;gap:.7rem}
+}
+@container (max-width:15rem) {
+    .contact-grid .contact-card,.contact-grid .email-link {padding-inline:.4rem}
+    .contact-grid .email-card {padding:0}
+    .contact-card-info {overflow-wrap:anywhere}
+    .email-link>svg {display:none}
+}
+@container (max-width:18rem) {
+    .opening .intro-body {padding-bottom:1.5rem}
+    .opening .intro-body .basebar {position:static;width:100%;margin-top:2rem;justify-content:center;column-gap:1rem}
+    .opening .connect {justify-content:center}
+}
+.contact-grid {max-width:max(500px,29rem)}
+.contact-card-info {overflow-wrap:anywhere}
+.recognition span,.history dd,.news-strip-title,.news-strip-source {overflow-wrap:anywhere}
+.footer-links,.footer-links a,.years {min-width:0;max-width:100%}
+.footer-links a {overflow-wrap:anywhere}
+.news-strip-all {white-space:normal}
+@media(min-width:371px) and (max-width:535px) {
+    .contact-card:not(.email-card) .contact-card-value {font-size:clamp(.875rem,.64rem + 1vw,.96rem)}
+}
+.hsr-credit {white-space:normal}
+.playback {container-type:inline-size}
+@container (max-width:13rem) {
+    .chapters {grid-template-columns:repeat(2,minmax(0,1fr))}
+    .chapters button {padding-block:.25rem}
+}
+/* Leave the portrait clear when readers enlarge text on tablets. */
+@media(min-width:701px) {
+    .opening .headline {max-width:48vw}
+}
+@container (max-width:35rem) {
+    @media(min-width:701px) {
+        .opening .headline p br {display:none}
+        .opening .headline p {text-wrap:balance}
+    }
+    @media(max-height:525px) and (min-aspect-ratio:3/2) {
+        .flow .opening .intro-body {padding-bottom:max(72px,3.8rem)}
+    }
+}
+@media(min-width:701px) and (max-width:900px) {
+    .nav-links {flex-shrink:1}
+}

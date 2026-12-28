@@ -72,7 +72,7 @@ section.opening,html:not(.folio) section.opening{position:relative;display:block
 .about-pair .section-title em{color:var(--gray-mid)}
 .portrait{order:-1}
 .portrait img{aspect-ratio:.96;object-position:55% center}
-.portrait img,.pair img,.news-strip-card img,.archive .news-card-image{border-radius:var(--radius)}
+.portrait img,.news-strip-card img,.archive .news-card-image{border-radius:var(--radius)}
 .history{margin-top:clamp(105px,11vw,154px)}
 .history h3,.recognition h3{font:700 clamp(22px,2vw,35px)/1.25 Heavy,sans-serif;letter-spacing:-.046em}
 .history small,.history dt,.recognition time{line-height:1.6}
@@ -83,10 +83,6 @@ section.opening,html:not(.folio) section.opening{position:relative;display:block
 #projects-title{max-width:8em;text-wrap:initial}
 #projects-title em{display:block;color:var(--gray-mid)}
 .project-line,.papers-list{border-top:1px solid var(--gray-border)}
-.reconstruction .project-text{order:-1}
-.reconstruction figure{grid-column:2}
-.adagio figure{grid-column:1;grid-row:1}
-.adagio .project-text{grid-column:2}
 .paper-item:first-child{padding-top:2.5rem}
 .paper-item{padding:2.5rem 0;gap:6.5vw}
 .paper-content h3{font:700 clamp(23px,2.1vw,39px)/1.22 Heavy,sans-serif;letter-spacing:-.039em;max-width:39ch}
@@ -117,7 +113,6 @@ section.opening,html:not(.folio) section.opening{position:relative;display:block
  .papers-section .section-inner>div:first-child,#projects .section-inner>div:first-child{min-height:0;padding:0 0 6px}
  .research-intro{max-width:none;margin-top:1rem}
  .news-strip-head .section-title{font-size:8.6vw}
- .reconstruction figure,.adagio figure,.adagio .project-text{grid-column:auto;grid-row:auto}
  #contact .section-inner{padding:120px 0 112px}
  #contact .section-title{font-size:16vw}
  #contact .section-subtitle{font-size:16px;max-width:32ch;margin:1rem auto 1.8rem}
@@ -223,10 +218,10 @@ html.dark .nav-links a[aria-current]{color:#ff936d}
 #projects-title{max-width:none}#projects-title em{display:inline;color:var(--black)}
 .reconstruction{border-top:none;padding-top:clamp(44px,5.3vw,85px)}
 .project-line{gap:clamp(38px,6vw,96px)}
-.adagio,.pair{border-top:0;padding-top:clamp(25px,3.5vw,76px)}
+.project-line + .project-line{border-top:0;padding-top:clamp(25px,3.5vw,76px)}
+.other-projects .project-line:last-child{padding-bottom:0}
 .voice{background:linear-gradient(135deg,#141415d9,#2121238c);border:1px solid #ffffff16}
-.project-text p,.pair p,.research-intro{color:#c1c1c6}
-.pair article{position:relative}
+.project-text p,.research-intro{color:#c1c1c6}
 #papers{padding-top:calc(var(--space)*.7);padding-bottom:calc(var(--space)*.68)}
 .research-intro{max-width:32ch;margin-top:18px;font-size:clamp(1.05rem,1.38vw,1.2rem)}
 .paper-item{gap:3.3vw;border-color:#ffffff20}

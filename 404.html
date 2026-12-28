@@ -10,10 +10,10 @@
     <style>
         @font-face { font-family: Body; src: url(/body.woff); font-display: swap }
         * { box-sizing: border-box }
-        body { margin: 0; background: #070708; color: #f6f6f7; font: 1.05rem/1.5 Body, Arial, sans-serif }
+        body { margin: 0; background: #070708; color: #f6f6f7; font: clamp(1.03125rem, .985rem + .19vw, 1.15625rem)/1.5 Body, Arial, sans-serif }
         main { display: grid; align-content: center; padding: 8vw; min-height: 100vh; min-height: 100svh;
             background: radial-gradient(ellipse at 98% 105%, #e8663c36, transparent 56%) }
-        h1 { margin: .4em 0; font-size: clamp(3rem, 8vw, 8rem); line-height: 1; letter-spacing: -.06em }
+        h1 { margin: .4em 0; font-size: clamp(2.5rem, 1.5rem + 6vw, 8rem); overflow-wrap: anywhere; line-height: 1.05; letter-spacing: -.06em }
         span, a:hover { color: #e8663c }
         p { margin: 0; color: #adaeb4 }
         nav { display: flex; gap: 1.8rem; flex-wrap: wrap }

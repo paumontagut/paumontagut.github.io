@@ -4,7 +4,7 @@ const all=s=>Array.from(document.querySelectorAll(s));
 const top=document.querySelector('nav');
 const update=()=>top.classList.toggle('at-top',scrollY<30);
 addEventListener('scroll',update,{passive:true});update();
-if(!idle)all('.pair img, .photo-view img, .portrait img').forEach(img=>{
+if(!idle)all('.project-photo img, .photo-view img, .portrait img').forEach(img=>{
  img.addEventListener('pointermove',e=>{if(e.pointerType!='mouse')return;
  const b=img.getBoundingClientRect();img.style.transformOrigin=((e.clientX-b.left)/b.width*100)+'% '+((e.clientY-b.top)/b.height*100)+'%';});
 });
