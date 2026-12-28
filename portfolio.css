@@ -72,10 +72,10 @@ nav.cinema-nav:not(.nav-open) {--black:#fafaf7;--gray-mid:#d2d2d7;background:rgb
 }
 
 /* The trial is a single video with three synchronized camera feeds. */
-#toyota-hsr {background:#111111;color:#fafaf7;padding:0 var(--inset);--gray-mid:#a1a1a6;--gray-light:#a1a1a6}
+#toyota-hsr {background:#111111;color:#fafaf7;padding:0;--gray-mid:#a1a1a6;--gray-light:#a1a1a6}
 .cinema {min-height:min(100svh,1060px);padding:clamp(5.5rem,10svh,8rem) 0 clamp(2.25rem,6svh,4.75rem);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
 .stage-head {margin-bottom:clamp(2rem,5.5svh,4.2rem)}
-.stage-head h2 {max-width:1110px;font-size:clamp(2.6rem,5.55vw,4.65rem);font-weight:600;line-height:1.04;letter-spacing:-.048em;text-wrap:balance}
+.stage-head h3 {max-width:1110px;font-size:clamp(2.6rem,5.55vw,4.65rem);font-weight:600;line-height:1.04;letter-spacing:-.048em;text-wrap:balance}
 .stage-head .section-label{color:#a1a1a6;font-weight:500;text-transform:none;font-size:clamp(1rem,1.6vw,1.25rem);letter-spacing:-.015em;margin-bottom:1.2rem}
 .screening {width:min(100%,1040px);position:relative}
 .screening video {display:block;width:100%;height:auto;margin:auto}
@@ -116,7 +116,7 @@ nav.cinema-nav:not(.nav-open) {--black:#fafaf7;--gray-mid:#d2d2d7;background:rgb
 .chapters button:hover{color:#fafaf7}
 .footnote{margin-top:clamp(.6rem,2vh,1.2rem);font-size:.8125rem;color:#a1a1a6}
 .result{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(2rem,6vw,5rem);padding:clamp(3rem,5vw,5rem) 0 var(--space);border-top:1px solid #38383a;max-width:1080px;margin:auto}
-.result h3,.project-text h3 {font-size:clamp(2rem,3.6vw,3.35rem);letter-spacing:-.045em;line-height:1.07;text-wrap:balance}
+.result h4,.project-text h4 {font-size:clamp(2rem,3.6vw,3.35rem);letter-spacing:-.045em;line-height:1.07;text-wrap:balance}
 .venue {margin-top:1rem;color:#a1a1a6}
 .result-copy {color:#d2d2d7;font-size:clamp(1.02rem,1.5vw,1.16rem);line-height:1.6}
 .read-links{display:flex;flex-wrap:wrap;column-gap:1.8rem;row-gap:.2rem;margin-top:1.2rem}
@@ -125,13 +125,13 @@ nav.cinema-nav:not(.nav-open) {--black:#fafaf7;--gray-mid:#d2d2d7;background:rgb
 @media(max-width:800px){
     .result{grid-template-columns:1fr;gap:1.35rem}
     .cinema{min-height:0;padding:6rem 0 3rem}
-    .stage-head h2{max-width:15ch}
+    .stage-head h3{max-width:15ch}
 }
 @media(max-width:700px){
     .cinema{min-height:min(100svh,870px);padding:5rem 0 2.8rem}
     .stage-head{margin-bottom:2rem}
     .stage-head .section-label{margin-bottom:1rem}
-    .stage-head h2{font-size:clamp(2rem,8.75vw,3.3rem);max-width:17ch}
+    .stage-head h3{font-size:clamp(2rem,8.75vw,3.3rem);max-width:17ch}
     .viewfinder{--feed-height:min(63vw,320px)}
     .feeds canvas{border-radius:14px;max-width:100%;object-fit:cover}
     .screening[data-camera="all"] .feeds {display:grid;grid-template-columns:.672fr .75fr;grid-template-rows:1fr 1fr;width:min(100%,calc(var(--feed-height) * 1.422 + 2px));margin:auto;gap:6px}
@@ -207,7 +207,7 @@ figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:.
 .pair{gap:clamp(1.8rem,4vw,3rem);align-items:start;border-top:1px solid var(--gray-border);padding-top:clamp(3rem,6vw,5rem)}
 .pair img {width:100%;object-fit:cover;aspect-ratio:1.48;border-radius:var(--radius)}
 .pair article:first-child img{object-position:center 70%}
-.pair h3 {font-size:clamp(1.7rem,2.55vw,2.15rem);font-weight:600;letter-spacing:-.035em;margin-top:1.65rem;line-height:1.15}
+.pair h4 {font-size:clamp(1.7rem,2.55vw,2.15rem);font-weight:600;letter-spacing:-.035em;margin-top:1.65rem;line-height:1.15}
 .pair p{margin:1rem 0 .85rem}
 .research-intro {text-wrap:balance;max-width:38em;margin:1.5rem 0 clamp(2.6rem,5vw,4.3rem);font-size:clamp(1.1rem,1.7vw,1.34rem);letter-spacing:-.012em}
 .paper-content h3 {font-size:clamp(1.18rem,2.1vw,1.5rem);line-height:1.25;letter-spacing:-.025em;max-width:37em;text-wrap:pretty;margin-bottom:.6rem}
@@ -317,7 +317,7 @@ footer {padding:1.7rem var(--inset)}
     #wave{margin-bottom:1.45rem}
     .voice-play{bottom:.6rem}
     .pair{gap:3.25rem}
-    .pair h3{margin-top:1.35rem}
+    .pair h4{margin-top:1.35rem}
     figcaption,#drag-help {font-size:.8125rem}
     .paper-item{grid-template-columns:1fr;gap:.65rem}
     .paper-year{font-size:.9rem}

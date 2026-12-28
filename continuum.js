@@ -64,7 +64,7 @@ function layout(){
   const papers=topOf('#papers .section-inner'),news=topOf('.news-strip-head');
   const contact=topOf('#contact'),first=topOf('#contact-title');
   const bottom=topOf('.contact-grid')+extent('.contact-grid'),mid=(first+bottom)*.5;
-  heroH=extent('#intro');upper=film+80;lower=news-140;
+  heroH=extent('#intro');upper=bio+min(300,.32*(career-bio));lower=news-140;
   if(phone){
    add(1.45,face-.57*width,.12,.08);
    add(1.05,face-.24*width,.86,.12);
@@ -83,14 +83,14 @@ function layout(){
    cloud(.8,heroH*.47,.49,.59*heroH,.32);
    cloud(.4,heroH*.94,.65,.31*heroH,.09,'ash')
   }
-  // A broad penumbra sweeps from the edge of the film to the opposite
-  // side of the projects. The narrow lit edge fades out along this sweep.
-  add(phone?.087:.054,film,.163,phone?.32:.093);
-  add(phone?.019:.015,endFilm,.138,phone?.29:.135);
-  add(phone?.1:.12,bio+.18*(career-bio),.195,.17);
+  // The light follows the portrait through About, then skirts the video
+  // on the right before crossing back towards the research section.
+  add(phone?.087:.054,bio+.18*(career-bio),.163,phone?.32:.12);
   add(phone?.68:.39,career-.29*(career-bio),.108,.216);
   add(.91,career+.4*(projects-career),.14,.21);
   add(.98,projects-.09*(projects-career),.216,.13);
+  add(.94,film,.163,phone?.32:.14);
+  add(1.02,endFilm,.138,phone?.29:.135);
   add(.865,model+extent('#cloud')*.6,.175,.185);
   add(.49,papers-.2*(papers-model),.085,.27);
   add(.13,papers+.25*(news-papers),.124,.195);

@@ -209,9 +209,9 @@
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='60' r='60' fill='%23ffffff'/%3E%3Crect x='40.4' y='33.4' width='5.6' height='56' fill='%23111111'/%3E%3Ccircle cx='60' cy='50.2' r='16.8' fill='none' stroke='%23111111' stroke-width='5.6'/%3E%3C/svg%3E">
     <link rel="stylesheet" href="base.css?v=3.3">
-    <link rel="stylesheet" href="portfolio.css?v=1.3.1">
+    <link rel="stylesheet" href="portfolio.css?v=1.4">
     <link rel="stylesheet" href="edition.css">
-    <link rel="stylesheet" href="continuum.css?v=flow3">
+    <link rel="stylesheet" href="continuum.css?v=flow4">
     <link rel="stylesheet" href="portrait.css?v=1.3">
     <link rel="stylesheet" href="mobile.css?v=1.3">
     <script>document.documentElement.classList.remove('static-nav');</script>
@@ -219,7 +219,7 @@
     <script defer src="demo.js?v=3.1"></script>
     <script defer src="projects.js"></script>
     <script defer src="edition.js?v=flow2"></script>
-    <script defer src="continuum.js?v=flow2"></script>
+    <script defer src="continuum.js?v=flow4"></script>
 </head>
 <body>
 <div id="atmosphere" aria-hidden="true"></div>
@@ -289,64 +289,7 @@
 
     </div></div>
     <a hidden href="#contact" class="otw">Let’s talk</a>
-    </div></section><!-- Toyota HSR -->
-<section id="toyota-hsr" aria-labelledby="hsr-title">
-    <div class="cinema">
-        <div class="stage-head">
-            <p class="section-label">Toyota HSR at TU Wien</p>
-            <h2 id="hsr-title">Put the plate <em>in the microwave<span class="dot">.</span></em></h2>
-        </div>
-        <div class="screening" id="screening" data-camera="all">
-            <video src="hsr-microwave.mp4" poster="hsr-first.webp" muted playsinline controls preload="none" id="hsr-video" width="720" height="208" aria-label="Toyota HSR demonstration" aria-describedby="film-summary">
-                <a href="hsr-microwave.mp4">View the 39-second demo</a>
-            </video>
-            <div class="viewfinder" hidden>
-                <div class="feeds" aria-hidden="true">
-                    <canvas width="258" height="192" data-feed="room"></canvas>
-                    <canvas width="258" height="192" data-feed="head"></canvas>
-                    <canvas width="144" height="192" data-feed="hand"></canvas>
-                </div>
-                <button class="film-toggle" aria-label="Play demonstration" type="button" aria-controls="hsr-video">
-                    <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4c0-1.3.8-1.8 2-1.1l13 8c1 .6 1 1.6 0 2.2l-13 8C6.8 21.8 6 21.3 6 20z"/></svg>
-                    <svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="5" height="18" rx="1"/><rect x="14" y="3" width="5" height="18" rx="1"/></svg>
-                    <svg class="replay-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5A8 8 0 1 1 4.5 10M12 1 8 5l4 4" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                </button>
-            </div>
-            <div class="playback" hidden>
-                <div class="controls">
-                    <div class="lenses" role="group" aria-label="Camera view">
-                        <button data-camera="all" type="button" aria-pressed="true">All views</button>
-                        <button data-camera="room" type="button" aria-pressed="false">Room</button>
-                        <button data-camera="head" type="button" aria-pressed="false">Head</button>
-                        <button data-camera="hand" type="button" aria-pressed="false">Hand</button>
-                    </div>
-                    <div class="counter"><span id="elapsed">0:00</span><span class="slash"> / </span>0:39</div>
-                </div>
-                <div class="timeline">
-                    <input type="range" min="0" max="39" step="0.1" value="0" id="scrub" aria-label="Seek through the demonstration" aria-controls="hsr-video">
-                    <div class="chapters" role="group" aria-label="Jump to a step">
-                        <button type="button" data-time="0" aria-current="step">Open</button>
-                        <button type="button" data-time="12.7" data-start-src="hsr-pick-up.mp4">Pick up</button>
-                        <button type="button" data-time="23.7" data-start-src="hsr-place.mp4">Place</button>
-                        <button type="button" data-time="34.7" data-start-src="hsr-close.mp4">Close</button>
-                    </div>
-                </div>
-            </div>
-            <p class="sr-only" id="film-summary">The robot opens the microwave, grips a yellow plate, lifts it onto the turntable and closes the door. The room, head and gripper cameras show the same trial.</p>
-            <p class="footnote">Highlights from one trial at 2× speed</p>
-        </div>
-    </div>
-    <div class="result">
-        <div>
-            <h3>First place out of 36 teams<span class="dot">.</span></h3>
-            <p class="venue">ICRA 2026 VLA Pipeline Competition</p>
-        </div>
-        <div class="result-copy">
-            <p>At TU Wien, I fine-tuned SmolVLA and π<sub>0.5</sub> for the Toyota HSR. Our team achieved a 60% success rate across six tasks on the robot. We also won Best Poster at the Toyota Global HSR Forum.</p>
-            <div class="read-links"><a href="https://paumontagut.github.io/per-group-mse-vla/" target="_blank" rel="noopener noreferrer">Explore the project</a><a href="https://arxiv.org/abs/2606.00253" target="_blank" rel="noopener noreferrer">Read the paper</a></div>
-        </div>
-    </div>
-</section>
+    </div></section>
 
 <!-- About -->
 <section class="about-section" id="about" aria-labelledby="about-title">
@@ -410,65 +353,127 @@
             <h2 id="projects-title" class="section-title">Things <em>I’ve built<span class="dot">.</span></em></h2>
         </div>
 
-        <article class="project-line reconstruction">
-            <div class="project-text">
-                <h3>Mapping a city by drone<span class="dot">.</span></h3>
-                <p>I flew a simulated quadrotor around a city block at seven altitudes. Each of the 748 images came with a camera pose from Gazebo, so I could train a 3D Gaussian Splatting model directly.</p>
-                <p>The upper windows are easy to pick out. Closer to the ground, the drone saw less of the walls and the reconstruction loses detail.</p>
-                <div class="read-links"><a href="https://github.com/paumontagut/drone_3dgs_ros2" target="_blank" rel="noopener noreferrer">View code and full model</a></div>
-            </div>
-            <figure class="detail" id="cloud">
-                <div class="canvas-card">
-                    <div class="cloud-face">
-                        <img src="reconstruction.webp" alt="Gaussian reconstruction of a building, tree and red car in the simulated scene" loading="lazy" width="1032" height="774">
-                        <canvas id="model" width="688" height="516" hidden aria-label="Orbit the 3D scene" role="slider" aria-valuemin="0" aria-valuemax="359" aria-valuenow="58" aria-orientation="horizontal" aria-describedby="drag-help" tabindex="0"></canvas>
-                    </div>
-                    <div class="cloud-actions" hidden>
-                        <div role="group" aria-label="Model rendering">
-                            <button type="button" data-cloud="splat" aria-pressed="true">Splats</button>
-                            <button type="button" data-cloud="points" aria-pressed="false">Points</button>
+        <!-- Toyota HSR -->
+        <article id="toyota-hsr" aria-labelledby="hsr-title">
+            <div class="cinema">
+                <div class="stage-head">
+                    <p class="hsr-credit">Toyota HSR at TU Wien</p>
+                    <h3 id="hsr-title">Put the plate <em>in the microwave<span class="dot">.</span></em></h3>
+                </div>
+                <div class="screening" id="screening" data-camera="all">
+                    <video src="hsr-microwave.mp4" poster="hsr-first.webp" muted playsinline controls preload="none" id="hsr-video" width="720" height="208" aria-label="Toyota HSR demonstration" aria-describedby="film-summary">
+                        <a href="hsr-microwave.mp4">View the 39-second demo</a>
+                    </video>
+                    <div class="viewfinder" hidden>
+                        <div class="feeds" aria-hidden="true">
+                            <canvas width="258" height="192" data-feed="room"></canvas>
+                            <canvas width="258" height="192" data-feed="head"></canvas>
+                            <canvas width="144" height="192" data-feed="hand"></canvas>
                         </div>
-                        <button type="button" class="reset" aria-label="Reset model view" title="Reset view"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg></button>
+                        <button class="film-toggle" aria-label="Play demonstration" type="button" aria-controls="hsr-video">
+                            <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4c0-1.3.8-1.8 2-1.1l13 8c1 .6 1 1.6 0 2.2l-13 8C6.8 21.8 6 21.3 6 20z"/></svg>
+                            <svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="5" height="18" rx="1"/><rect x="14" y="3" width="5" height="18" rx="1"/></svg>
+                            <svg class="replay-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5A8 8 0 1 1 4.5 10M12 1 8 5l4 4" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </button>
                     </div>
+                    <div class="playback" hidden>
+                        <div class="controls">
+                            <div class="lenses" role="group" aria-label="Camera view">
+                                <button data-camera="all" type="button" aria-pressed="true">All views</button>
+                                <button data-camera="room" type="button" aria-pressed="false">Room</button>
+                                <button data-camera="head" type="button" aria-pressed="false">Head</button>
+                                <button data-camera="hand" type="button" aria-pressed="false">Hand</button>
+                            </div>
+                            <div class="counter"><span id="elapsed">0:00</span><span class="slash"> / </span>0:39</div>
+                        </div>
+                        <div class="timeline">
+                            <input type="range" min="0" max="39" step="0.1" value="0" id="scrub" aria-label="Seek through the demonstration" aria-controls="hsr-video">
+                            <div class="chapters" role="group" aria-label="Jump to a step">
+                                <button type="button" data-time="0" aria-current="step">Open</button>
+                                <button type="button" data-time="12.7" data-start-src="hsr-pick-up.mp4">Pick up</button>
+                                <button type="button" data-time="23.7" data-start-src="hsr-place.mp4">Place</button>
+                                <button type="button" data-time="34.7" data-start-src="hsr-close.mp4">Close</button>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="sr-only" id="film-summary">The robot opens the microwave, grips a yellow plate, lifts it onto the turntable and closes the door. The room, head and gripper cameras show the same trial.</p>
+                    <p class="footnote">Highlights from one trial at 2× speed</p>
                 </div>
-                <figcaption><span>Detail of the simulated scene</span><span id="drag-help"></span></figcaption>
-            </figure>
-        </article>
-
-        <article class="project-line adagio" id="adagio">
-            <div class="project-text">
-                <h3>Adagio<span class="dot">.</span></h3>
-                <p>Speech recognition can miss the words of people with atypical speech. At Adagio, I fine-tuned Whisper to transcribe those voices during classes, meetings and video calls.</p>
-                <p>We received a Santander X Award at Universitat Jaume I in 2026.</p>
-                <div class="read-links"><a href="https://adagioweb.com/" target="_blank" rel="noopener noreferrer">Visit Adagio</a><a href="https://www.uji.es/serveis/increa/base/noticies/noticiesanteriors/2026/SantanderXAwardspremiats/" target="_blank" rel="noopener noreferrer">UJI award</a></div>
             </div>
-            <figure class="detail">
-                <div class="voice">
-                    <div class="voice-inner">
-                        <svg viewBox="0 0 360 68" width="360" height="68" aria-hidden="true" id="wave"></svg>
-                        <p id="sample">Could you send me the notes after class?</p>
-                    </div>
-                    <button class="voice-play" type="button" hidden>
-                        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M3 1v14l11-7z"/></svg><span>Play example</span>
-                    </button>
+            <div class="result">
+                <div>
+                    <h4>First place out of 36 teams<span class="dot">.</span></h4>
+                    <p class="venue">ICRA 2026 VLA Pipeline Competition</p>
                 </div>
-                <figcaption>Illustrative transcript<span>English</span></figcaption>
-            </figure>
+                <div class="result-copy">
+                    <p>At TU Wien, I fine-tuned SmolVLA and π<sub>0.5</sub> for the Toyota HSR. Our team achieved a 60% success rate across six tasks on the robot. We also won Best Poster at the Toyota Global HSR Forum.</p>
+                    <div class="read-links"><a href="https://paumontagut.github.io/per-group-mse-vla/" target="_blank" rel="noopener noreferrer">Explore the project</a><a href="https://arxiv.org/abs/2606.00253" target="_blank" rel="noopener noreferrer">Read the paper</a></div>
+                </div>
+            </div>
         </article>
 
-        <div class="pair">
-            <article class="detail">
-                <img loading="lazy" src="uji-robotics-team.webp" width="1200" height="960" alt="Pau presenting the UJI rover with a microphone in hand">
-                <h3>UJI Robotics Team<span class="dot">.</span></h3>
-                <p>We took second place at CEABOT in 2022 and won the ASTI Challenge in 2023. Our next project was a rover for the European Rover Challenge.</p>
-                <a class="read-link" href="https://ruvid.org/uji-robotics-team-presenta-sus-proyectos-para-2025-entre-los-que-destaca-el-prototipo-de-robot-para-competir-european-rover-challenge/">See the rover</a>
+        <div class="other-projects" role="group" aria-labelledby="other-title">
+            <h3 id="other-title">Other projects<span class="dot">.</span></h3>
+            <article class="project-line reconstruction">
+                <div class="project-text">
+                    <h4>Mapping a city by drone<span class="dot">.</span></h4>
+                    <p>I flew a simulated quadrotor around a city block at seven altitudes. Each of the 748 images came with a camera pose from Gazebo, so I could train a 3D Gaussian Splatting model directly.</p>
+                    <p>The upper windows are easy to pick out. Closer to the ground, the drone saw less of the walls and the reconstruction loses detail.</p>
+                    <div class="read-links"><a href="https://github.com/paumontagut/drone_3dgs_ros2" target="_blank" rel="noopener noreferrer">View code and full model</a></div>
+                </div>
+                <figure class="detail" id="cloud">
+                    <div class="canvas-card">
+                        <div class="cloud-face">
+                            <img src="reconstruction.webp" alt="Gaussian reconstruction of a building, tree and red car in the simulated scene" loading="lazy" width="1032" height="774">
+                            <canvas id="model" width="688" height="516" hidden aria-label="Orbit the 3D scene" role="slider" aria-valuemin="0" aria-valuemax="359" aria-valuenow="58" aria-orientation="horizontal" aria-describedby="drag-help" tabindex="0"></canvas>
+                        </div>
+                        <div class="cloud-actions" hidden>
+                            <div role="group" aria-label="Model rendering">
+                                <button type="button" data-cloud="splat" aria-pressed="true">Splats</button>
+                                <button type="button" data-cloud="points" aria-pressed="false">Points</button>
+                            </div>
+                            <button type="button" class="reset" aria-label="Reset model view" title="Reset view"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg></button>
+                        </div>
+                    </div>
+                    <figcaption><span>Detail of the simulated scene</span><span id="drag-help"></span></figcaption>
+                </figure>
             </article>
-            <article class="detail">
-                <img loading="lazy" src="premis-talent-2023.webp" width="1200" height="800" alt="Our team receiving the Premis Talent award for the aquatic robot project">
-                <h3>Aquatic waste collection<span class="dot">.</span></h3>
-                <p>Our team designed an autonomous robot that uses computer vision to locate and collect floating waste. The project won a Premis Talent award in Castelló in 2023.</p>
-                <a class="read-link" href="https://es.linkedin.com/posts/paumontagutbofi_our-marine-decontamination-aquatic-robot-activity-7070361365240066048-zXIl">Read about the award</a>
+
+            <article class="project-line adagio" id="adagio">
+                <div class="project-text">
+                    <h4>Adagio<span class="dot">.</span></h4>
+                    <p>Speech recognition can miss the words of people with atypical speech. At Adagio, I fine-tuned Whisper to transcribe those voices during classes, meetings and video calls.</p>
+                    <p>We received a Santander X Award at Universitat Jaume I in 2026.</p>
+                    <div class="read-links"><a href="https://adagioweb.com/" target="_blank" rel="noopener noreferrer">Visit Adagio</a><a href="https://www.uji.es/serveis/increa/base/noticies/noticiesanteriors/2026/SantanderXAwardspremiats/" target="_blank" rel="noopener noreferrer">UJI award</a></div>
+                </div>
+                <figure class="detail">
+                    <div class="voice">
+                        <div class="voice-inner">
+                            <svg viewBox="0 0 360 68" width="360" height="68" aria-hidden="true" id="wave"></svg>
+                            <p id="sample">Could you send me the notes after class?</p>
+                        </div>
+                        <button class="voice-play" type="button" hidden>
+                            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M3 1v14l11-7z"/></svg><span>Play example</span>
+                        </button>
+                    </div>
+                    <figcaption>Illustrative transcript<span>English</span></figcaption>
+                </figure>
             </article>
+
+            <div class="pair">
+                <article class="detail">
+                    <img loading="lazy" src="uji-robotics-team.webp" width="1200" height="960" alt="Pau presenting the UJI rover with a microphone in hand">
+                    <h4>UJI Robotics Team<span class="dot">.</span></h4>
+                    <p>We took second place at CEABOT in 2022 and won the ASTI Challenge in 2023. Our next project was a rover for the European Rover Challenge.</p>
+                    <a class="read-link" href="https://ruvid.org/uji-robotics-team-presenta-sus-proyectos-para-2025-entre-los-que-destaca-el-prototipo-de-robot-para-competir-european-rover-challenge/">See the rover</a>
+                </article>
+                <article class="detail">
+                    <img loading="lazy" src="premis-talent-2023.webp" width="1200" height="800" alt="Our team receiving the Premis Talent award for the aquatic robot project">
+                    <h4>Aquatic waste collection<span class="dot">.</span></h4>
+                    <p>Our team designed an autonomous robot that uses computer vision to locate and collect floating waste. The project won a Premis Talent award in Castelló in 2023.</p>
+                    <a class="read-link" href="https://es.linkedin.com/posts/paumontagutbofi_our-marine-decontamination-aquatic-robot-activity-7070361365240066048-zXIl">Read about the award</a>
+                </article>
+            </div>
         </div>
     </div>
 </section>
