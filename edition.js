@@ -9,12 +9,18 @@ if(!idle)all('.project-photo img, .photo-view img, .portrait img').forEach(img=>
  const b=img.getBoundingClientRect();img.style.transformOrigin=((e.clientX-b.left)/b.width*100)+'% '+((e.clientY-b.top)/b.height*100)+'%';});
 });
 })();
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
- document.querySelectorAll('nav a[href^="#"],.jump,.years a').forEach(a=>a.addEventListener('click',e=>{
-  if(e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
-  const target=a.hash?document.getElementById(a.hash.slice(1)):document.body;
-  if(!target)return;
-  e.preventDefault();history.pushState(null,'',a.hash||'#');
-  target.scrollIntoView({behavior:'smooth'});
- }));
-}
+// Keep native hash navigation, history, and keyboard focus together.
+document.querySelectorAll('nav a[href^="#"],.jump,.years a,.to-top,.signature,.skip-main').forEach(a=>{
+ const target=a.hash?document.getElementById(a.hash.slice(1)):document.querySelector('.nav-name');
+ if(!target)return;
+ if(target.tagName!=='A')target.tabIndex=-1;
+ a.addEventListener('click',e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey||e.shiftKey||e.defaultPrevented)return;
+  if(location.protocol==='file:')return;
+  e.preventDefault();
+  if(location.hash!==a.hash)history.pushState(null,'',a.hash||location.pathname+location.search);
+  target.focus({preventScroll:true});
+  const behavior=matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth';
+  if(a.hash)target.scrollIntoView({behavior});else window.scrollTo({top:0,behavior});
+ });
+});

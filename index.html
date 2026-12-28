@@ -2,8 +2,10 @@
 <html lang="en" class="flow dark static-nav" data-tone="ambar">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="preload" as="image" href="photo.webp" type="image/webp" fetchpriority="high">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="color-scheme" content="dark">
+    <meta name="apple-mobile-web-app-title" content="Pau Montagut">
+    <link rel="preload" as="image" href="thumbs/photo.webp" type="image/webp" fetchpriority="high">
     <link rel="preload" as="font" href="body.woff" type="font/woff" crossorigin>
     <link rel="preload" as="font" href="heavy.woff" type="font/woff" crossorigin>
     <meta name="robots" content="max-image-preview:large">
@@ -214,13 +216,13 @@
     <link rel="stylesheet" href="continuum.css?v=1.5">
     <link rel="stylesheet" href="portrait.css?v=1.3">
     <link rel="stylesheet" href="mobile.css?v=1.3">
-    <link rel="stylesheet" href="type.css?v=1.5">
+    <link rel="stylesheet" href="type.css?v=1.6">
     <script>document.documentElement.classList.remove('static-nav');</script>
-    <script defer onerror="document.documentElement.classList.add('static-nav')" src="portfolio.js?v=1.3.1"></script>
-    <script defer src="demo.js?v=3.1"></script>
-    <script defer src="projects.js"></script>
-    <script defer src="edition.js?v=1.5"></script>
-    <script defer src="continuum.js?v=flow4"></script>
+    <script defer onerror="document.documentElement.classList.add('static-nav')" src="portfolio.js?v=1.6"></script>
+    <script defer src="demo.js?v=1.6"></script>
+    <script defer src="projects.js?v=1.6"></script>
+    <script defer src="edition.js?v=1.6"></script>
+    <script defer src="continuum.js?v=1.6"></script>
 </head>
 <body>
 <div id="atmosphere" aria-hidden="true"></div>
@@ -228,10 +230,11 @@
 <div class="scroll-progress"></div>
 
 <!-- NAV -->
+<a class="skip-main" href="#top">Skip to content</a>
 <div class="menu-glass" aria-hidden="true"></div>
 <nav aria-label="Main">
     <div class="nav-inner">
-        <a href="#" aria-label="Pau Montagut Bofi, back to top" class="nav-name" style="text-decoration:none;color:var(--black);font-weight:700;letter-spacing:-0.04em;">pmb<span style="color:var(--accent);">.</span></a>
+        <a href="#" aria-label="pmb. Pau Montagut Bofi, back to top" class="nav-name" style="text-decoration:none;color:var(--black);font-weight:700;letter-spacing:-0.04em;">pmb<span style="color:var(--accent);">.</span></a>
         <ul class="nav-links" id="nav-links">
             <li><a href="#about">About</a></li>
             <li><a href="#projects">Projects</a></li>
@@ -253,7 +256,7 @@
     </div>
 </nav>
 
-<main>
+<main id="top" tabindex="-1">
 <!-- HERO -->
 <section id="intro" class="opening"><div class="intro-body">
 
@@ -271,12 +274,12 @@
           <stop offset=".62" stop-color="#e96921" stop-opacity=".15"/><stop offset="1" stop-color="#c46124" stop-opacity="0"/>
         </radialGradient>
         <mask id="hair" maskUnits="userSpaceOnUse" x="0" y="0" width="500" height="500" style="mask-type:alpha">
-         <image width="500" height="500" href="photo.webp" filter="url(#key)"/>
+         <image width="500" height="500" href="thumbs/photo.webp" filter="url(#key)"/>
          <!-- Preserve light hair and skin. Only the fine, exterior fringe uses luminance. -->
          <path filter="url(#soft-core)" fill="white" d="M0 264 H161 V216 L185 216 Q188 175 199 152 Q211 118 243 100 L261 91 L275 95 L291 102 L306 110 L310 110 Q316 114 319 121 Q322 126 329 135 Q336 144 339 154 L342 168 L339 175 L336 187 Q330 201 328 216 L345 217 L345 264 H500 V500 H0Z"/>
          <path fill="white" d="M169 216 H197 V274 H169Z M310 216 H343 V277 H310Z"/>
         </mask></defs></svg><svg viewBox="0 0 500 500" class="silhouette" role="img" aria-label="Pau Montagut Bofi"><g mask="url(#hair)" style="isolation:isolate">
-            <image class="source" href="photo.webp" width="500" height="500"/>
+            <image class="source" href="thumbs/photo.webp" width="500" height="500"/>
             <rect class="warm" width="500" height="500" fill="url(#warm-key)"/>
             <rect class="shade" width="500" height="500" fill="url(#low-key)"/>
             <rect class="rim" width="500" height="500" fill="url(#copper-rim)"/>
@@ -307,7 +310,7 @@
                 </div>
             </div>
             <figure class="portrait">
-                <img src="onda-naranja-2026.webp" alt="Pau with the Toyota HSR in a hallway at TU Wien" width="1200" height="900" loading="lazy">
+                <img src="onda-naranja-2026.webp" srcset="thumbs/wide-onda-naranja-2026.webp 720w, onda-naranja-2026.webp 1200w" sizes="(max-width:700px) 87vw, 40vw" alt="Pau with the Toyota HSR in a hallway at TU Wien" width="1200" height="900" loading="lazy">
                 <figcaption>Toyota HSR, TU Wien <span>Vienna, 2026</span></figcaption>
             </figure>
         </div>
@@ -371,7 +374,7 @@
                             <canvas width="258" height="192" data-feed="head"></canvas>
                             <canvas width="144" height="192" data-feed="hand"></canvas>
                         </div>
-                        <button class="film-toggle" aria-label="Play demonstration" type="button" aria-controls="hsr-video">
+                        <button aria-describedby="film-summary" class="film-toggle" aria-label="Play demonstration" type="button" aria-controls="hsr-video">
                             <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4c0-1.3.8-1.8 2-1.1l13 8c1 .6 1 1.6 0 2.2l-13 8C6.8 21.8 6 21.3 6 20z"/></svg>
                             <svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="5" height="18" rx="1"/><rect x="14" y="3" width="5" height="18" rx="1"/></svg>
                             <svg class="replay-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5A8 8 0 1 1 4.5 10M12 1 8 5l4 4" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -545,7 +548,7 @@
                 <ul class="news-strip-track">
                 <li class="news-strip-item">
                     <div class="news-strip-card">
-                        <img width="1000" height="749" decoding="async" src="agibot-certificate-2026.webp" alt="Pau Montagut receiving the AgiBot Certified Senior Engineer and Professional Engineer certificates in Shanghai" loading="lazy" style="object-position: center 40%;">
+                        <img width="1000" height="749" decoding="async" src="agibot-certificate-2026.webp" srcset="thumbs/agibot-certificate-2026.webp 512w, thumbs/wide-agibot-certificate-2026.webp 720w" sizes="(max-width: 1024px) 256px, (max-width: 1230px) 26vw, 320px" alt="Pau Montagut receiving the AgiBot Certified Senior Engineer and Professional Engineer certificates in Shanghai" loading="lazy" style="object-position: center 40%;">
                         <span class="news-strip-body">
                             <span class="news-strip-source">AgiBot · Shanghai</span>
                             <span class="news-strip-title">Certified as AgiBot Senior and Professional Engineer after training in Shanghai</span>
@@ -555,7 +558,7 @@
                 </li>
                 <li class="news-strip-item">
                     <div class="news-strip-card">
-                        <img width="1000" height="988" decoding="async" src="rh-bots-agibot.webp" alt="Pau Montagut with an AgiBot A3 humanoid robot at the AgiBot Partner Conference in London" loading="lazy" style="object-position: center 30%;">
+                        <img width="1000" height="988" decoding="async" src="rh-bots-agibot.webp" srcset="thumbs/rh-bots-agibot.webp 512w, thumbs/wide-rh-bots-agibot.webp 720w" sizes="(max-width: 1024px) 256px, (max-width: 1230px) 26vw, 320px" alt="Pau Montagut with an AgiBot A3 humanoid robot at the AgiBot Partner Conference in London" loading="lazy" style="object-position: center 30%;">
                         <span class="news-strip-body">
                             <span class="news-strip-source">AgiBot · London</span>
                             <span class="news-strip-title">With the AgiBot A3 humanoid at the AgiBot Partner Conference in London</span>
@@ -565,7 +568,7 @@
                 </li>
                 <li class="news-strip-item">
                     <a class="news-strip-card" href="https://www.linkedin.com/posts/paumontagutbofi_icra2026-robotics-hsr-ugcPost-7468216394577436672-yRQS/" target="_blank" rel="noopener noreferrer">
-                        <img width="800" height="1066" decoding="async" src="hsr-forum-2026.webp" alt="Best Poster Award at the Toyota Global HSR Forum" loading="lazy" style="object-position: center 50%;">
+                        <img width="800" height="1066" decoding="async" src="hsr-forum-2026.webp" srcset="thumbs/hsr-forum-2026.webp 512w, thumbs/wide-hsr-forum-2026.webp 720w" sizes="(max-width: 1024px) 256px, (max-width: 1230px) 26vw, 320px" alt="Best Poster Award at the Toyota Global HSR Forum" loading="lazy" style="object-position: center 50%;">
                         <span class="news-strip-body">
                             <span class="news-strip-source">Toyota Global HSR Forum</span>
                             <span class="news-strip-title">Best Poster Award, Most Inspiring Direction at the first Toyota Global HSR Forum</span>
@@ -575,7 +578,7 @@
                 </li>
                 <li class="news-strip-item">
                     <a class="news-strip-card" href="https://ondanaranjacope.com/contenidos/pau-montagut-ganador-de-un-premio-de-robotica-internacional" target="_blank" rel="noopener noreferrer">
-                        <img width="1200" height="1600" decoding="async" src="cope-challenge-2026.webp" alt="Pau Montagut, 1st place Mobile Manipulation Challenge" loading="lazy" style="object-position: center 70%;">
+                        <img width="1200" height="1600" decoding="async" src="cope-challenge-2026.webp" srcset="thumbs/cope-challenge-2026.webp 512w, thumbs/wide-cope-challenge-2026.webp 720w" sizes="(max-width: 1024px) 256px, (max-width: 1230px) 26vw, 320px" alt="Pau Montagut, 1st place Mobile Manipulation Challenge" loading="lazy" style="object-position: center 70%;">
                         <span class="news-strip-body">
                             <span class="news-strip-source">Onda Naranja COPE</span>
                             <span class="news-strip-title">Pau Montagut, ganador de un premio de robótica internacional</span>
@@ -585,7 +588,7 @@
                 </li>
                 <li class="news-strip-item">
                     <a class="news-strip-card" href="https://gandiazoom.com/el-gandiense-pau-montagut-gana-en-viena-una-competicion-internacional-de-robotica-frente-a-36-equipos/" target="_blank" rel="noopener noreferrer">
-                        <img width="1200" height="1600" decoding="async" src="levante-emv-2026.webp" alt="Pau Montagut en Viena" loading="lazy" style="object-position: center 95%;">
+                        <img width="1200" height="1600" decoding="async" src="levante-emv-2026.webp" srcset="thumbs/levante-emv-2026.webp 512w, thumbs/wide-levante-emv-2026.webp 720w" sizes="(max-width: 1024px) 256px, (max-width: 1230px) 26vw, 320px" alt="Pau Montagut en Viena" loading="lazy" style="object-position: center 95%;">
                         <span class="news-strip-body">
                             <span class="news-strip-source">Gandia Zoom</span>
                             <span class="news-strip-title">El gandiense Pau Montagut gana en Viena una competición internacional de robótica frente a 36 equipos</span>
@@ -595,7 +598,7 @@
                 </li>
                 <li class="news-strip-item">
                     <a class="news-strip-card" href="https://www.levante-emv.com/safor/2026/05/19/vecino-gandia-pau-montagut-impone-130409333.html" target="_blank" rel="noopener noreferrer">
-                        <img width="1200" height="900" decoding="async" src="onda-naranja-2026.webp" alt="Pau Montagut con el Toyota HSR" loading="lazy">
+                        <img width="1200" height="900" decoding="async" src="onda-naranja-2026.webp" srcset="thumbs/onda-naranja-2026.webp 512w, thumbs/wide-onda-naranja-2026.webp 720w" sizes="(max-width: 1024px) 256px, (max-width: 1230px) 26vw, 320px" alt="Pau Montagut con el Toyota HSR" loading="lazy">
                         <span class="news-strip-body">
                             <span class="news-strip-source">Levante-EMV · Safor</span>
                             <span class="news-strip-title">El vecino de Gandia Pau Montagut se impone a 36 equipos internacionales en un torneo de robótica de Viena</span>
@@ -605,7 +608,7 @@
                 </li>
                 <li class="news-strip-item">
                     <a class="news-strip-card" href="https://www.acin.tuwien.ac.at/en/award/" target="_blank" rel="noopener noreferrer">
-                        <img width="1200" height="675" decoding="async" src="icra2026.webp" alt="ICRA 2026 Vienna" loading="lazy">
+                        <img width="1200" height="675" decoding="async" src="icra2026.webp" srcset="thumbs/icra2026.webp 512w, thumbs/wide-icra2026.webp 720w" sizes="(max-width: 1024px) 256px, (max-width: 1230px) 26vw, 320px" alt="ICRA 2026 Vienna" loading="lazy">
                         <span class="news-strip-body">
                             <span class="news-strip-source">TU Wien · V4R Lab</span>
                             <span class="news-strip-title">1st place at the ICRA 2026 VLA competition</span>
@@ -615,7 +618,7 @@
                 </li>
                 <li class="news-strip-item">
                     <a class="news-strip-card" href="https://ruvid.org/uji-robotics-team-presenta-sus-proyectos-para-2025-entre-los-que-destaca-el-prototipo-de-robot-para-competir-european-rover-challenge/" target="_blank" rel="noopener noreferrer">
-                        <img width="1200" height="960" decoding="async" src="uji-robotics-team.webp" alt="UJI Robotics Team presenting rover prototype" loading="lazy" style="object-position: center 75%;">
+                        <img width="1200" height="960" decoding="async" src="uji-robotics-team.webp" srcset="thumbs/uji-robotics-team.webp 512w, thumbs/wide-uji-robotics-team.webp 720w" sizes="(max-width: 1024px) 256px, (max-width: 1230px) 26vw, 320px" alt="UJI Robotics Team presenting rover prototype" loading="lazy" style="object-position: center 75%;">
                         <span class="news-strip-body">
                             <span class="news-strip-source">RUVID</span>
                             <span class="news-strip-title">UJI Robotics Team presenta su rover para el European Rover Challenge</span>
@@ -625,7 +628,7 @@
                 </li>
                 <li class="news-strip-item">
                     <a class="news-strip-card" href="https://www.uji.es/com/noticies/2023/3/1q/premis-talent-emprenedor/" target="_blank" rel="noopener noreferrer">
-                        <img width="1200" height="800" decoding="async" src="premis-talent-2023.webp" alt="Premis al Talent Emprenedor UJI 2023" loading="lazy">
+                        <img width="1200" height="800" decoding="async" src="premis-talent-2023.webp" srcset="thumbs/premis-talent-2023.webp 512w, thumbs/wide-premis-talent-2023.webp 720w" sizes="(max-width: 1024px) 256px, (max-width: 1230px) 26vw, 320px" alt="Premis al Talent Emprenedor UJI 2023" loading="lazy">
                         <span class="news-strip-body">
                             <span class="news-strip-source">Universitat Jaume I</span>
                             <span class="news-strip-title">Premis al Talent Emprenedor de l'Estudiantat UJI 2023</span>
@@ -635,7 +638,7 @@
                 </li>
                 <li class="news-strip-item">
                     <a class="news-strip-card" href="https://ruvid.org/robotics-team-de-la-uji-queda-subcampeon-en-el-concurso-ceabot-de-robots-humanoides/" target="_blank" rel="noopener noreferrer">
-                        <img width="1200" height="800" decoding="async" src="ceabot-2022.webp" alt="UJI Robotics Team at CEABOT 2022" loading="lazy">
+                        <img width="1200" height="800" decoding="async" src="ceabot-2022.webp" srcset="thumbs/ceabot-2022.webp 512w, thumbs/wide-ceabot-2022.webp 720w" sizes="(max-width: 1024px) 256px, (max-width: 1230px) 26vw, 320px" alt="UJI Robotics Team at CEABOT 2022" loading="lazy">
                         <span class="news-strip-body">
                             <span class="news-strip-source">RUVID</span>
                             <span class="news-strip-title">UJI Robotics Team queda subcampeón en CEABOT 2022</span>
@@ -705,7 +708,7 @@
 </main>
 <footer>
     <div class="footer-inner">
-        <div class="footer-text">© <span id="copyright-year">2026</span> <a href="#" class="signature" aria-label="Pau Montagut Bofi, back to top">pmb<span class="dot">.</span></a></div>
+        <div class="footer-text">© <span id="copyright-year">2026</span> <a href="#" class="signature" aria-label="pmb. Pau Montagut Bofi, back to top">pmb<span class="dot">.</span></a></div>
         <div class="footer-links">
             <a href="https://github.com/paumontagut" target="_blank" rel="noopener noreferrer">GitHub</a>
             <a href="https://linkedin.com/in/paumontagutbofi" target="_blank" rel="noopener noreferrer">LinkedIn</a>

@@ -5,7 +5,7 @@
     const commands=card.querySelector('.cloud-actions'), help=card.querySelector('#drag-help');
     const modes=card.querySelectorAll('[data-cloud]');
     const context=canvas.getContext('2d',{alpha:false});
-    if(!context||!window.Worker||!window.fetch) return;
+    if(!context||!window.Worker||!window.fetch||location.protocol==='file:') {help.textContent='Still view';return;}
     let worker, busy=false, awaiting=null, dragging=null, settle;
     let yaw=58, tilt=38, points=false;
     const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
@@ -19,6 +19,11 @@
         busy=true;
         worker.postMessage(view);
     }
+    if ('ResizeObserver' in window) {
+        new ResizeObserver(()=>{
+            if(worker && !canvas.hidden && !dragging)frame(false);
+        }).observe(cover.parentElement);
+    }
     function rerender() {
         clearTimeout(settle);
         frame(true);
@@ -31,6 +36,7 @@
         frame(false);
     }
     function fail(){
+        clearTimeout(settle);
         worker?.terminate();
         cover.hidden=false;
         canvas.hidden=commands.hidden=true;
@@ -150,6 +156,9 @@
         raf=requestAnimationFrame(tick);
     }
     show(1);btn.hidden=false;
+    calm.addEventListener?.('change',()=>{
+        if (calm.matches && active) {progress=1; show(1); stop();}
+    });
     btn.addEventListener('click',()=>active?stop():run());
     if ('IntersectionObserver' in window){
         const io=new IntersectionObserver(([e])=>{

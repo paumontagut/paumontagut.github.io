@@ -89,6 +89,7 @@
     // Range requests, even if the private host only serves complete files.
     async function prepare() {
         if (source !== 'idle') return;
+        if (location.protocol==='file:') {install('direct',fullSource);return;}
         source='loading';
         try {
             const response=await fetch(fullSource);
@@ -171,7 +172,7 @@
     }
     function visibility() {
         if (source==='native') return;
-        if (visible && !document.hidden) {
+        if (visible && !document.hidden && !document.documentElement.classList.contains('menu-visible')) {
             if (((!began && !navigator.connection?.saveData) || resume) && !calm.matches) {
                 began=true; resume=false; play();
             }
@@ -243,11 +244,17 @@
     small.addEventListener?.('change',defaultCamera);
     calm.addEventListener?.('change',()=> {if(calm.matches){resume=false;pause()}});
     document.addEventListener('visibilitychange',visibility);
+    new MutationObserver(visibility).observe(document.querySelector('.nav-toggle'),{attributes:true,attributeFilter:['aria-expanded']});
     window.addEventListener('pagehide',e=>{
         if (!e.persisted && objectURL) URL.revokeObjectURL(objectURL);
     });
     startFrame.onload=redraw;
-    startFrame.src=movie.poster;
+    if ('IntersectionObserver' in window) {
+        const posterObserver=new IntersectionObserver(([entry])=>{
+            if(entry.isIntersecting) {posterObserver.disconnect();startFrame.src=movie.poster;}
+        },{rootMargin:'650px 0px'});
+        posterObserver.observe(group);
+    } else startFrame.src=movie.poster;
     defaultCamera();
     display(0);
     state();

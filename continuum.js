@@ -35,6 +35,7 @@ function sample(knots){
   return {x,y,nx:-vy/s,ny:vx/s,p:bound(a,0,1.3),w:max(0,b),mesh:bound(c),d:length}
  });
 }
+let lastLayout='';
 function layout(){
  phone=compact.matches;
  width=field.clientWidth;
@@ -42,10 +43,6 @@ function layout(){
  if(!width||!height)return;
  // Sizes follow the actual document, independent of the mobile address bar.
  dpr=min(devicePixelRatio||1,2,2080/width);
- const step=max(5,height/3550,width/520);
- wash.width=ceil(width/step);wash.height=ceil(height/step);
- pixels=light.createImageData(wash.width,wash.height);
- heat=new Float32Array(wash.width*wash.height);shade=new Float32Array(heat.length);
  upper=lower=height;
  unit=min(width,phone?620:1600);
  docH=document.body.scrollHeight;fog=[];
@@ -128,6 +125,13 @@ function layout(){
   cloud(.88,mid,.45,440,.17);cloud(.04,bottom,.46,420,.15);
   cloud(.7,docH-48,.8,570,.05,'ash')
  }
+ const key=[width,height,dpr,docH,phone,upper,lower,...points.flat()].join(':');
+ if(key===lastLayout){measure=false;return;}
+ lastLayout=key;
+ const step=max(6.5,height/2200,width/370);
+ wash.width=ceil(width/step);wash.height=ceil(height/step);
+ pixels=light.createImageData(wash.width,wash.height);
+ heat=new Float32Array(wash.width*wash.height);shade=new Float32Array(heat.length);
  sample(points);
  paintField();
  setupMotion();
@@ -169,9 +173,9 @@ function paintField(){
  }
  // Nested soft radii let the core dissolve over a much longer distance.
  // Weight by arc length so tighter bends don't flare as samples converge.
- for(let i=2;i<line.length;i+=6){
+ for(let i=4;i<line.length;i+=10){
   const {x,y,w,p,nx,ny,mesh:m}=line[i];
-  const ds=line[min(i+3,line.length-1)].d-line[max(0,i-3)].d;
+  const ds=line[min(i+5,line.length-1)].d-line[max(0,i-5)].d;
   const energy=ds*p*(1-.5*m);
   const spread=max(w,phone?42:70);
   const narrow=max(30,w*.95);
@@ -188,7 +192,6 @@ function paintField(){
 // and painted in document coordinates, so the browser scrolls them with text.
 function detail(){
  const node=document.createElement('canvas'),ctx=node.getContext('2d');
- field.append(node);
  return {node,ctx,path:[],top:0,bottom:0};
 }
 const silk=detail(),dots=archive?null:detail();
@@ -196,16 +199,25 @@ function prepare(layer,top,bottom,ratio){
  top=max(floor(top),0);bottom=min(ceil(bottom),height);
  const {node,ctx}=layer;
  layer.top=top;layer.bottom=bottom;
- node.style.top=top+'px';node.style.height=(bottom-top)+'px';
+ node.style.transform='translateY('+top+'px)';node.style.height=(bottom-top)+'px';
  node.width=ceil(width*ratio);node.height=ceil((bottom-top)*ratio);
+ if(!node.isConnected)field.append(node);
  layer.sx=node.width/width;layer.sy=node.height/(bottom-top);
  ctx.setTransform(layer.sx,0,0,layer.sy,0,0);
  layer.path=line.filter(b=>b.y>top-b.w*2&&b.y<bottom+b.w*2&&b.x>-b.w*2&&b.x<width+b.w*2)
    .map(b=>({...b,y:b.y-top,a:b.d/unit,base:0}));
 }
 function setupMotion(){
- prepare(silk,0,upper,dpr);
+ prepare(silk,0,upper,phone?min(dpr,1.5):dpr);
+ silk.path=silk.path.filter((b,i)=>b.p>.15&&(!phone||i%2===0));
  if(!dots)return;
+ // Build the contact mesh only as it approaches the viewport.
+ dots.top=lower;dots.bottom=height;dots.pending=true;
+ dots.node.hidden=true;
+}
+function prepareDots(){
+ dots.pending=false;
+ dots.node.hidden=false;
  const span=line.filter(b=>b.mesh>.04);
  const first=min(...span.map(b=>b.y-1.9*b.w)),last=max(...span.map(b=>b.y+1.9*b.w));
  prepare(dots,max(lower,first-24),last+24,min(dpr,1.75,Math.sqrt(1760000/(width*(last-first+48)))));
@@ -245,7 +257,7 @@ function drawThread(t,q){
      g.globalAlpha=bound((j===0?.65:j<3?.132:.062*(1-v))*lum);
      g.beginPath();g.moveTo(last.u,last.vv);
     }
-    g.lineTo(u,vv);if(++run>=9){g.stroke();run=0}
+    g.lineTo(u,vv);if(++run>=(phone?6:9)){g.stroke();run=0}
    }else if(run){g.stroke();run=0}
    last={u,vv,d:b.d};
   }
@@ -298,6 +310,7 @@ function frame(ms){
  const fresh=measure,still=reduce.matches;
  if(fresh)layout();
  if(!width||!height)return;
+ if(!fresh&&!still&&phone&&previous&&ms-previous<31&&abs(scrollY-offset)<1){schedule();return;}
  const dt=previous?min(42,ms-previous):16;
  previous=ms;
  const target=max(0,scrollY),view=innerHeight;
@@ -310,13 +323,15 @@ function frame(ms){
  px=still?0:lerp(px,dx,mix);py=still?0:lerp(py,dy,mix);
  if(!still)time+=dt*.001;
  const t=still?0:time,q=still?0:t*.188+offset/max(width,view)*.225;
- if(fresh||head)drawThread(t,q);
- if(dots&&(fresh||tail))drawPoints(t,q);
+ if(fresh||(!still&&head))drawThread(t,q);
+ if(tail&&(fresh||!still||dots.pending)){if(dots.pending)prepareDots();drawPoints(t,q);}
  if(!still&&(head||tail))schedule();
 }
 function reroute(){measure=true;schedule()}
+if('ResizeObserver' in window){
 const ro=new ResizeObserver(reroute);
 document.querySelectorAll('main,main>section,.portrait-wrap,.contact-grid,.section-inner,footer').forEach(e=>ro.observe(e));
+}
 addEventListener('resize',()=>{if(width!==field.clientWidth||height!==field.clientHeight)reroute();else schedule()},{passive:true});
 addEventListener('pageshow',reroute);
 addEventListener('scroll',schedule,{passive:true});

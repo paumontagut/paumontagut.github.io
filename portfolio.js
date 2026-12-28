@@ -15,7 +15,7 @@ const themeButton = nav.querySelector('.theme-toggle');
 themeButton.setAttribute('aria-pressed', document.documentElement.classList.contains('dark'));
 
 const mobileMenu=matchMedia('(max-width: 700px)');
-const behindMenu=document.querySelectorAll('body>main,body>footer');
+const behindMenu=document.querySelectorAll('body>main,body>footer,.skip-main');
 function setMenu(open) {
     if (open && !mobileMenu.matches) return;
     if (nav.classList.contains('nav-open')===open) return;
@@ -43,6 +43,7 @@ document.addEventListener('keydown',event=>{
 });
 mobileMenu.addEventListener?.('change',()=>setMenu(false));
 window.addEventListener('pageshow',()=>setMenu(false));
+window.addEventListener('popstate',()=>setMenu(false));
 
 themeButton.addEventListener('click', toggleTheme);
 function toggleTheme() {
@@ -61,8 +62,15 @@ function toggleTheme() {
     const viewport = strip.querySelector('.news-strip-viewport');
     const track = strip.querySelector('.news-strip-track');
     const originals = [...track.children];
+    // If a responsive preview is unavailable, the original is still in src.
+    for (const img of track.querySelectorAll('img[srcset]')) {
+        if (img.complete && !img.naturalWidth) img.removeAttribute('srcset');
+    }
+    track.addEventListener('error', event=>{
+        if (event.target.matches('img[srcset]')) event.target.removeAttribute('srcset');
+    }, true);
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
-    if (!originals.length || motion.matches) return;
+    if (!originals.length) return;
 
     originals.forEach(item => {
         const copy = item.cloneNode(true);
@@ -73,10 +81,25 @@ function toggleTheme() {
 
     const cycle = () => track.children[originals.length].offsetLeft - track.children[0].offsetLeft;
     const speed = 35; // CSS pixels per second.
-    const size = () => track.style.setProperty('--news-strip-duration', cycle() / speed + 's');
-    size();
+    function size() {
+        const length=cycle();
+        if (length>0) track.style.setProperty('--news-strip-duration', length / speed + 's');
+    }
+    motion.addEventListener?.('change',()=>{
+        clearTimeout(timer);
+        if(motion.matches){
+            strip.classList.remove('is-animated','manual');
+            viewport.scrollLeft=0;
+        }else{
+            size();
+            strip.classList.add('is-animated');
+        }
+    });
     window.addEventListener('resize', size);
-    strip.classList.add('is-animated');
+    if (!motion.matches) {
+        size();
+        strip.classList.add('is-animated');
+    }
     if ('IntersectionObserver' in window) {
         new IntersectionObserver(([entry]) => {
             strip.classList.toggle('is-paused', !entry.isIntersecting);
@@ -89,7 +112,7 @@ function toggleTheme() {
     let timer;
     function enterManual() {
         clearTimeout(timer);
-        if (strip.classList.contains('manual')) return;
+        if (motion.matches || strip.classList.contains('manual')) return;
         const x = viewport.getBoundingClientRect().left - track.getBoundingClientRect().left;
         strip.classList.add('manual');
         viewport.scrollLeft = Math.max(0, x) % cycle();
@@ -118,7 +141,7 @@ function toggleTheme() {
     }
     viewport.addEventListener('pointerup', release, {passive: true});
     viewport.addEventListener('pointercancel', event => {
-        if (event.pointerType !== 'touch') release(event);
+        if (event.pointerType !== 'touch' || !('ontouchend' in window)) release(event);
     }, {passive: true});
     viewport.addEventListener('touchstart', () => {
         touching = true;
@@ -127,6 +150,7 @@ function toggleTheme() {
     viewport.addEventListener('touchend', release, {passive: true});
     viewport.addEventListener('touchcancel', release, {passive: true});
     viewport.addEventListener('scroll', () => {
+        if (motion.matches || !cycle()) return;
         if (!strip.classList.contains('manual')) {
             if (viewport.scrollLeft === 0) return;
             enterManual();
@@ -140,10 +164,16 @@ function toggleTheme() {
     hint.className = 'sr-only';
     hint.id = 'press-keys';
     hint.setAttribute('role', 'status');
-    hint.textContent = 'Browse with the arrow keys. Press Space to keep the news still.';
+    function describeMotion() {
+        pinned=false;
+        hint.textContent = motion.matches ? 'Browse with the arrow keys.' : 'Browse with the arrow keys. Press Space to keep the news still.';
+        if (motion.matches) viewport.removeAttribute('aria-keyshortcuts');
+        else viewport.setAttribute('aria-keyshortcuts', 'Space');
+    }
+    motion.addEventListener?.('change',describeMotion);
+    describeMotion();
     viewport.before(hint);
     viewport.setAttribute('aria-describedby', hint.id);
-    viewport.setAttribute('aria-keyshortcuts', 'Space');
     viewport.addEventListener('focusin', event => {
         if (!event.target.matches(':focus-visible')) return;
         keyboard = true;
@@ -158,7 +188,7 @@ function toggleTheme() {
         resumeWhenIdle();
     });
     viewport.addEventListener('keydown', event => {
-        if (event.key !== ' ' || event.ctrlKey || event.altKey || event.metaKey) return;
+        if (motion.matches || event.key !== ' ' || event.ctrlKey || event.altKey || event.metaKey) return;
         event.preventDefault();
         if (event.repeat) return;
         pinned = !pinned;
@@ -211,6 +241,9 @@ updateScroll();
         touch.classList.toggle('is-hidden',bounds.top<window.innerHeight*.8 && !matchMedia('(max-width:1024px)').matches);
         let current=-1;
         sections.forEach((s,i)=>{ if(s.getBoundingClientRect().top<=Math.min(260,innerHeight*.38)) current=i; });
+        // On tall screens the last section may never reach the activation line.
+        if (scrollY>0 && scrollY+innerHeight>=document.documentElement.scrollHeight-2)
+            current=sections.length-1;
         if(lastActive===current)return;
         lastActive=current;
         sectionLinks.forEach((a,i)=>{

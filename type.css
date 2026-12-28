@@ -186,3 +186,82 @@ main p,dd,figcaption,.contact-card-value,.footer-links {overflow-wrap:anywhere}
 @media(min-width:701px) and (max-width:900px) {
     .nav-links {flex-shrink:1}
 }
+
+/* Keep tab destinations clear of the fixed navigation. */
+.skip-main {position:fixed;top:.5rem;left:var(--edge);z-index:200;transform:translateY(-180%);padding:.8rem 1rem;border-radius:.6rem;background:#fff;color:#111}
+.skip-main:focus {transform:none}
+:where(main,section,article)[tabindex="-1"]:focus {outline:none}
+main :is(a,button,input,[tabindex="0"]) {scroll-margin-block:5.25rem 1rem}
+#contact,.archive-year {scroll-margin-top:76px}
+.news-strip-item[aria-hidden="true"] {user-select:none}
+.contact-card:focus-visible,.email-card:focus-within {outline:2px solid #ff936d;outline-offset:4px}
+#photo-dialog[open] {max-height:100dvh;overflow-y:auto}
+#photo-dialog .photo-caption {overflow-wrap:anywhere}
+@media(max-width:700px){
+    #contact,.archive-year {scroll-margin-top:64px}
+    #photo-dialog figcaption {flex-wrap:wrap}
+    #photo-dialog .photo-caption {flex-basis:9rem}
+    #photo-dialog .gallery-controls {margin-left:auto}
+}
+@media(prefers-reduced-motion:reduce){
+    .news-strip-item[aria-hidden="true"] {display:none}
+}
+
+#atmosphere canvas[hidden] {display:none}
+
+/* Keep controls inside the usable screen in portrait and landscape. */
+html:root {
+    --safe-top:env(safe-area-inset-top,0px);
+    --safe-bottom:env(safe-area-inset-bottom,0px);
+    --safe-side:max(env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));
+    --edge:max(clamp(24px,6.65vw,166px),var(--safe-side) + 12px);
+    -webkit-text-size-adjust:100%;
+    text-size-adjust:100%
+}
+nav {padding-top:var(--safe-top)}
+.scroll-progress {top:var(--safe-top)}
+html {scroll-padding-top:var(--safe-top)}
+footer {padding-bottom:max(32px,var(--safe-bottom) + 16px)}
+#photo-dialog[open] {padding-block:var(--safe-top) var(--safe-bottom)}
+#photo-dialog figure {max-width:calc(100vw - 2 * var(--safe-side) - 24px)}
+#photo-dialog .close-photo {top:calc(.75rem + var(--safe-top));right:calc(1rem + env(safe-area-inset-right,0px))}
+#large-photo {height:max(120px,calc(100dvh - 174px - var(--safe-top) - var(--safe-bottom)))}
+@media(max-width:700px) {
+    .flow:not(.static-nav) nav .nav-links {
+        max-height:calc(100dvh - 56px - var(--safe-top));
+        padding-bottom:max(16px,var(--safe-bottom) + 8px);
+        overflow-y:auto
+    }
+    .opening .intro-body {padding-top:calc(62px + var(--safe-top));padding-bottom:max(97px,72px + var(--safe-bottom))}
+    .opening .basebar {bottom:max(clamp(13px,3.2svh,42px),var(--safe-bottom) + 6px)}
+    .news-main {padding-top:calc(6.25rem + var(--safe-top))}
+}
+@media(max-height:520px) and (min-aspect-ratio:3/2) {
+    .flow .opening .intro-body {padding:calc(58px + var(--safe-top)) var(--edge) max(64px,56px + var(--safe-bottom),3.8rem)}
+    .opening .basebar {left:var(--edge);right:var(--edge);bottom:max(9px,var(--safe-bottom))}
+}
+@media(pointer:coarse) {
+    .flow .nav-name,.flow .nav-toggle,.copy,.voice-play,.cloud-actions button {min-width:44px;min-height:44px}
+    .read-links a,.read-link,.paper-links a,.footer-links a:last-child,.chapters button,.years a {min-height:44px}
+    .years a,.paper-links a {min-width:44px;justify-content:center}
+    .connect a[href^="https://x.com"] {padding-inline:10px 24px;margin-inline:-10px -24px}
+    .footer-links a[href^="https://x.com"] {min-width:44px;justify-content:center;margin-inline:-16px}
+    .lenses button {min-width:44px}
+    .lenses {column-gap:clamp(6px,2.4vw,16px)}
+    #scrub {height:48px;touch-action:pan-y pinch-zoom}
+    #scrub::-webkit-slider-thumb {width:18px;height:18px;margin-top:-7px}
+    .cloud-face canvas {touch-action:pan-y pinch-zoom}
+    .nav-links a,button,.basebar a,.photo-view {touch-action:manipulation}
+    @media(min-width:701px) {
+        .nav-links a {display:flex;align-items:center;min-height:44px}
+    }
+}
+@media(pointer:coarse) {
+    .playing .film-toggle {min-width:44px;min-height:44px}
+    .opening .basebar {right:max(var(--edge),var(--safe-side) + 24px)}
+}
+@media(max-height:354px) and (min-aspect-ratio:3/2) {
+    .flow .opening .intro-body {min-height:max(304px,100svh)}
+    .flow .opening .headline h1 {font-size:min(6.6vw,12svh)}
+    .opening .headline p {margin-top:8px}
+}

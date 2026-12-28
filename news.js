@@ -2,6 +2,12 @@
 (() => {
     const viewer = document.querySelector('#photo-dialog');
     const photos = [...document.querySelectorAll('.photo-view')];
+    photos.forEach(photo=>{
+        const img=photo.querySelector('img');
+        const restore=()=>img.removeAttribute('srcset');
+        if (img.complete && !img.naturalWidth) restore();
+        else img.addEventListener('error',restore,{once:true});
+    });
     if (!viewer?.showModal || !photos.length) return;
 
     const full = viewer.querySelector('#large-photo');
@@ -10,6 +16,18 @@
     const controls = viewer.querySelector('.gallery-controls');
     let current = 0;
     let touchStart = null;
+
+    full.addEventListener('error',()=>{
+        const photo=photos[current];
+        const preview=photo.querySelector('img').currentSrc;
+        if (full.src===photo.href && preview && preview!==photo.href) {
+            full.src=preview;
+            caption.textContent=photo.dataset.caption+' (preview)';
+        } else {
+            caption.textContent=photo.dataset.caption+' — Image unavailable';
+        }
+    });
+    full.addEventListener('touchcancel',()=>{touchStart=null;},{passive:true});
 
     function display(index) {
         current = (index + photos.length) % photos.length;
@@ -26,8 +44,20 @@
             event.preventDefault();
             display(index);
             viewer.showModal();
+            // The browser's Back gesture closes the lightbox before leaving News.
+            if (location.protocol!=='file:' && !history.state?.photoOpen) {
+                history.pushState({photoOpen:true},'',location.href);
+            }
         });
     });
+    viewer.addEventListener('close',()=>{
+        if (history.state?.photoOpen) history.back();
+    });
+    window.addEventListener('popstate',()=>{
+        if (viewer.open && !history.state?.photoOpen) viewer.close();
+        else if (!viewer.open && history.state?.photoOpen) viewer.showModal();
+    });
+    if (history.state?.photoOpen) history.replaceState(null,'',location.href);
     controls.hidden = photos.length < 2;
     controls.querySelector('.prev').addEventListener('click', () => display(current - 1));
     controls.querySelector('.next').addEventListener('click', () => display(current + 1));
