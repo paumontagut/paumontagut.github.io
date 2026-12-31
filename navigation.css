@@ -49,3 +49,33 @@ html.flow nav .project-links a:is(:focus-visible,[aria-current]){background:#fff
     #projects .section-inner>.project-head:first-child{display:block}
     .project-head .browse{margin-top:.55rem}
 }
+
+/* Safari can extend a uniform edge behind its toolbars. Keep the fades below
+   the navigation and out of the hit-testing path. Installed web apps instead
+   show the original field directly beneath the translucent status bar. */
+.safari-edge {display:none}
+@supports (-webkit-touch-callout:none) {
+    @media (display-mode:browser) {
+        html.flow {--toolbar-tint:#180f0d;background-color:var(--toolbar-tint)}
+        .safari-edge {
+            display:block;
+            position:fixed;
+            z-index:98;
+            left:0;
+            right:0;
+            height:6px;
+            pointer-events:none;
+            background-color:var(--toolbar-tint);
+        }
+        .safari-edge::after {
+            content:"";
+            position:absolute;
+            inset-inline:0;
+            background:linear-gradient(var(--toward),var(--toolbar-tint),rgb(24 15 13 / .72) 24%,rgb(24 15 13 / .19) 66%,transparent);
+        }
+        .safari-edge.top {top:0;--toward:to bottom}
+        .safari-edge.bottom {bottom:0;--toward:to top}
+        .safari-edge.top::after {top:100%;height:clamp(54px,10svh,94px)}
+        .safari-edge.bottom::after {bottom:100%;height:clamp(18px,4svh,36px)}
+    }
+}
