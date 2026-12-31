@@ -96,3 +96,13 @@
     }
 }
 .work-index .other-projects .project-line:first-of-type{border-top:0;padding-top:clamp(1.25rem,3vw,2.4rem)}
+
+/* Keep the amber field behind the footer as mobile browser controls resize. */
+body.notes-page {
+    display:flex;
+    flex-direction:column;
+    min-height:100vh;
+    min-height:100dvh;
+}
+.notes-page > .writing {flex:1 0 auto;margin-block:0}
+.notes-page > footer {flex:none}
