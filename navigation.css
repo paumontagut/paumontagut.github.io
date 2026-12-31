@@ -50,32 +50,33 @@ html.flow nav .project-links a:is(:focus-visible,[aria-current]){background:#fff
     .project-head .browse{margin-top:.55rem}
 }
 
-/* Safari can extend a uniform edge behind its toolbars. Keep the fades below
-   the navigation and out of the hit-testing path. Installed web apps instead
-   show the original field directly beneath the translucent status bar. */
-.safari-edge {display:none}
-@supports (-webkit-touch-callout:none) {
-    @media (display-mode:browser) {
-        html.flow {--toolbar-tint:#180f0d;background-color:var(--toolbar-tint)}
-        .safari-edge {
-            display:block;
-            position:fixed;
-            z-index:98;
-            left:0;
-            right:0;
-            height:6px;
-            pointer-events:none;
-            background-color:var(--toolbar-tint);
-        }
-        .safari-edge::after {
-            content:"";
-            position:absolute;
-            inset-inline:0;
-            background:linear-gradient(var(--toward),var(--toolbar-tint),rgb(24 15 13 / .72) 24%,rgb(24 15 13 / .19) 66%,transparent);
-        }
-        .safari-edge.top {top:0;--toward:to bottom}
-        .safari-edge.bottom {bottom:0;--toward:to top}
-        .safari-edge.top::after {top:100%;height:clamp(54px,10svh,94px)}
-        .safari-edge.bottom::after {bottom:100%;height:clamp(18px,4svh,36px)}
+/* Fade the light field itself to the document color at the two ends of
+   the page. These layers never cover text, navigation or the portrait. */
+@media (max-width: 700px), (max-width: 1100px) and (pointer: coarse) {
+    #atmosphere::before,
+    #atmosphere::after {
+        content:"";
+        position:absolute;
+        z-index:1;
+        left:0;
+        right:0;
+        pointer-events:none;
+        background:linear-gradient(var(--direction),
+            var(--white) 0%, var(--white) 4%,
+            rgba(8,8,9,.96) 15%, rgba(8,8,9,.82) 30%,
+            rgba(8,8,9,.5) 52%, rgba(8,8,9,.18) 74%,
+            rgba(8,8,9,.04) 89%, transparent);
+    }
+    #atmosphere::before {
+        --direction:to bottom;
+        top:0;
+        height:132px;
+        height:clamp(96px,18svh,158px);
+    }
+    #atmosphere::after {
+        --direction:to top;
+        bottom:0;
+        height:110px;
+        height:clamp(80px,15svh,134px);
     }
 }
