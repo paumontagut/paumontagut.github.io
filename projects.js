@@ -44,10 +44,10 @@
     }
     async function begin(){
         try{
-            const res=await fetch('scene.bin');
+            const res=await fetch('/scene.bin');
             if(!res.ok) throw Error();
             const bytes=await res.arrayBuffer();
-            worker=new Worker('gaussians.js');
+            worker=new Worker('/gaussians.js');
             worker.onerror=fail;
             worker.onmessage=({data})=>{
                 if(data.error) return fail();
@@ -82,14 +82,20 @@
     canvas.addEventListener('keydown',e=>{
         if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End'].includes(e.key))return;
         e.preventDefault();
-        if(e.key==='Home') yaw=0;
-        if(e.key==='End') yaw=359;
-        if(e.key==='ArrowRight')yaw=wrap(yaw+10);
-        if(e.key==='ArrowLeft')yaw=wrap(yaw-10);
-        if(e.key==='ArrowUp')tilt=clamp(tilt+5,10,82);
-        if(e.key==='ArrowDown')tilt=clamp(tilt-5,10,82);
-        rerender();
+        move(e.key);
     });
+    card.querySelectorAll('[data-orbit]').forEach(button=>{
+        button.addEventListener('click',()=>move(button.dataset.orbit));
+    });
+    function move(key){
+        if(key==='Home') yaw=0;
+        if(key==='End') yaw=359;
+        if(key==='ArrowRight')yaw=wrap(yaw+10);
+        if(key==='ArrowLeft')yaw=wrap(yaw-10);
+        if(key==='ArrowUp')tilt=clamp(tilt+5,10,82);
+        if(key==='ArrowDown')tilt=clamp(tilt-5,10,82);
+        rerender();
+    }
     function mode(asPoints) {
         points=asPoints;
         modes.forEach(b=>b.setAttribute('aria-pressed', (b.dataset.cloud==='points')===points));
@@ -108,6 +114,7 @@
 /* This is an illustrative transcript. It never requests microphone access. */
 (() => {
     const wave=document.querySelector('#wave'), btn=document.querySelector('.voice-play');
+    if(!btn||!wave)return;
     const caption=document.querySelector('#sample'), label=btn.querySelector('span');
     const words=caption.textContent.trim().split(' '), path=btn.querySelector('path');
     const stops=[.047,.118,.24,.315,.40,.48,.68,.78,.9];

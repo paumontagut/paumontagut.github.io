@@ -265,3 +265,8 @@ footer {padding-bottom:max(32px,var(--safe-bottom) + 16px)}
     .flow .opening .headline h1 {font-size:min(6.6vw,12svh)}
     .opening .headline p {margin-top:8px}
 }
+
+/* Allow project actions to wrap as full links with larger text settings. */
+.paper-links {flex-wrap:wrap;column-gap:clamp(.85rem,3vw,1.5rem);row-gap:0}
+.paper-links a {min-height:44px}
+#reconstruction {scroll-margin-top:6rem}
