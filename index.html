@@ -14,7 +14,7 @@
     <meta name="google-site-verification" content="YPyJACt97TgzGPfoFoOQQu9zKnvNbowB42HLRY5BJCY" />
 
     <!-- SEO -->
-    <meta name="description" content="Pau Montagut Bofi is joining Nucleus in Munich as a Forward Deployed Engineer in January 2027. Explore his robotics projects and Toyota HSR research at TU Wien.">
+    <meta name="description" content="Pau Montagut Bofi, AI and robotics engineer. Explore robot learning, mobile manipulation and the Toyota HSR project at TU Wien that won the ICRA 2026 VLA competition.">
     <meta name="author" content="Pau Montagut Bofi">
     <meta name="theme-color" content="#080809" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#080809" media="(prefers-color-scheme: dark)">
@@ -23,7 +23,7 @@
     <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="Pau Montagut Bofi | AI &amp; Robotics Engineer">
-    <meta property="og:description" content="Pau Montagut Bofi is joining Nucleus in Munich as a Forward Deployed Engineer in January 2027. Explore his robotics projects and Toyota HSR research at TU Wien.">
+    <meta property="og:description" content="Pau Montagut Bofi, AI and robotics engineer. Explore robot learning, mobile manipulation and the Toyota HSR project at TU Wien that won the ICRA 2026 VLA competition.">
     <meta property="og:url" content="https://paumontagut.com/">
     <meta property="og:image" content="https://paumontagut.com/photo.png">
     <meta property="og:image:type" content="image/png">
@@ -36,7 +36,7 @@
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Pau Montagut Bofi | AI &amp; Robotics Engineer">
-    <meta name="twitter:description" content="Pau Montagut Bofi is joining Nucleus in Munich as a Forward Deployed Engineer in January 2027. Explore his robotics projects and Toyota HSR research at TU Wien.">
+    <meta name="twitter:description" content="Pau Montagut Bofi, AI and robotics engineer. Explore robot learning, mobile manipulation and the Toyota HSR project at TU Wien that won the ICRA 2026 VLA competition.">
     <meta name="twitter:image" content="https://paumontagut.com/photo.png">
     <meta name="twitter:image:alt" content="Portrait of Pau Montagut Bofi">
     <meta name="twitter:site" content="@Pau_Montagut">
@@ -52,7 +52,7 @@
       "name": "Pau Montagut Bofi",
       "alternateName": [
         "Pau Montagut",
-        "PMB"
+        "paumontagut.com"
       ],
       "url": "https://paumontagut.com/",
       "inLanguage": "en",
@@ -65,7 +65,7 @@
       "@id": "https://paumontagut.com/#webpage",
       "url": "https://paumontagut.com/",
       "name": "Pau Montagut Bofi | AI & Robotics Engineer",
-      "description": "Pau Montagut Bofi is joining Nucleus in Munich as a Forward Deployed Engineer in January 2027. Explore his robotics projects and Toyota HSR research at TU Wien.",
+      "description": "Pau Montagut Bofi, AI and robotics engineer. Explore robot learning, mobile manipulation and the Toyota HSR project at TU Wien that won the ICRA 2026 VLA competition.",
       "inLanguage": "en",
       "isPartOf": {
         "@id": "https://paumontagut.com/#website"
@@ -81,7 +81,7 @@
         "familyName": "Montagut Bofi",
         "url": "https://paumontagut.com/",
         "image": "https://paumontagut.com/photo.png",
-        "description": "Pau Montagut Bofi is joining Nucleus in Munich as a Forward Deployed Engineer in January 2027. Explore his robotics projects and Toyota HSR research at TU Wien.",
+        "description": "Pau Montagut Bofi, AI and robotics engineer. Explore robot learning, mobile manipulation and the Toyota HSR project at TU Wien that won the ICRA 2026 VLA competition.",
         "alumniOf": [
           {
             "@type": "CollegeOrUniversity",
@@ -219,11 +219,11 @@
     <link rel="stylesheet" href="mobile.css?v=1.3">
     <link rel="stylesheet" href="type.css?v=1.7">
     <script>document.documentElement.classList.remove('static-nav');</script>
-    <script defer onerror="document.documentElement.classList.add('static-nav')" src="portfolio.js?v=1.6"></script>
+    <script defer onerror="document.documentElement.classList.add('static-nav')" src="portfolio.js?v=2.0"></script>
     <script defer src="demo.js?v=1.6"></script>
-    <script defer src="projects.js?v=1.7"></script>
     <script defer src="edition.js?v=1.6"></script>
-    <script defer src="continuum.js?v=1.6"></script>
+    <script defer src="continuum.js?v=2.0"></script>
+    <link rel="stylesheet" href="/navigation.css?v=2">
 </head>
 <body>
 <div id="atmosphere" aria-hidden="true"></div>
@@ -238,8 +238,19 @@
         <a href="#" aria-label="pmb. Pau Montagut Bofi, back to top" class="nav-name" style="text-decoration:none;color:var(--black);font-weight:700;letter-spacing:-0.04em;">pmb<span style="color:var(--accent);">.</span></a>
         <ul class="nav-links" id="nav-links">
             <li><a href="#about">About</a></li>
-            <li><a href="#projects">Projects</a></li>
+            <li class="project-menu">
+                <details>
+                    <summary data-section="projects">Projects</summary>
+                    <div class="project-links">
+                        <a href="/projects/">All projects</a>
+                        <a href="/per-group-mse-vla/">Toyota HSR</a>
+                        <a href="/gaussian-splatting/">Drone reconstruction</a>
+                        <a href="/projects/#other-projects">Other projects</a>
+                    </div>
+                </details>
+            </li>
             <li><a href="#papers">Research</a></li>
+            <li><a href="/notes/">Technical Notes</a></li>
             <li><a href="news" data-section="news">News</a></li>
             <li><a href="#contact">Contact</a></li>
         </ul>
@@ -354,8 +365,9 @@
 <section id="projects" aria-labelledby="projects-title">
     <div class="section-inner">
         <div class="project-head">
-            <p class="section-label">Selected projects</p>
+            <p class="section-label">Selected work</p>
             <h2 id="projects-title" class="section-title">Things <em>I’ve built<span class="dot">.</span></em></h2>
+            <a class="browse" href="/projects/">All projects <span aria-hidden="true">→</span></a>
         </div>
 
         <!-- Toyota HSR -->
@@ -411,85 +423,12 @@
                     <p class="venue">ICRA 2026 VLA Pipeline Competition</p>
                 </div>
                 <div class="result-copy">
-                    <p>At TU Wien, I fine-tuned SmolVLA and π<sub>0.5</sub> for the Toyota HSR. Our team achieved a 60% success rate across six tasks on the robot. We also won Best Poster at the Toyota Global HSR Forum.</p>
-                    <div class="read-links"><a href="/per-group-mse-vla/">Explore the project</a><a href="https://arxiv.org/abs/2606.00253" target="_blank" rel="noopener noreferrer">Read the paper</a></div>
+                    <p>Our team achieved a 60% success rate across six tasks with the Toyota HSR.</p>
+                    <div class="read-links"><a href="/per-group-mse-vla/">Explore the Toyota HSR project</a></div>
                 </div>
             </div>
         </article>
 
-        <div class="other-projects" role="group" aria-labelledby="other-title">
-            <h3 id="other-title">Other projects<span class="dot">.</span></h3>
-            <article class="project-line reconstruction" id="reconstruction">
-                <div class="project-text">
-                    <h4>Mapping a city by drone<span class="dot">.</span></h4>
-                    <p>I flew a simulated quadrotor around a city block at seven altitudes. Each of the 748 images came with a camera pose from Gazebo, so I could train a 3D Gaussian Splatting model directly.</p>
-                    <div class="read-links"><a href="/gaussian-splatting/">Explore the project</a><a href="https://github.com/paumontagut/drone_3dgs_ros2" target="_blank" rel="noopener noreferrer">Code and model</a></div>
-                </div>
-                <figure class="detail" id="cloud">
-                    <div class="canvas-card">
-                        <div class="cloud-face">
-                            <img src="reconstruction.webp" alt="Gaussian reconstruction of a building, tree and red car in the simulated scene" loading="lazy" width="1032" height="774">
-                            <canvas id="model" width="688" height="516" hidden aria-label="Orbit the 3D scene" role="slider" aria-valuemin="0" aria-valuemax="359" aria-valuenow="58" aria-orientation="horizontal" aria-describedby="drag-help" tabindex="0"></canvas>
-                        </div>
-                        <div class="cloud-actions" hidden>
-                            <div role="group" aria-label="Model rendering">
-                                <button type="button" data-cloud="splat" aria-pressed="true">Splats</button>
-                                <button type="button" data-cloud="points" aria-pressed="false">Points</button>
-                            </div>
-                            <button type="button" class="reset" aria-label="Reset model view" title="Reset view"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg></button>
-                        </div>
-                    </div>
-                    <figcaption><span>Detail of the simulated scene</span><span id="drag-help"></span></figcaption>
-                </figure>
-            </article>
-
-            <article class="project-line adagio" id="adagio">
-                <div class="project-text">
-                    <h4>Adagio<span class="dot">.</span></h4>
-                    <p>Speech recognition can miss the words of people with atypical speech. At Adagio, I fine-tuned Whisper to transcribe those voices during classes, meetings and video calls.</p>
-                    <p>We received a Santander X Award at Universitat Jaume I in 2026.</p>
-                    <div class="read-links"><a href="https://adagioweb.com/" target="_blank" rel="noopener noreferrer">Visit Adagio</a><a href="https://www.uji.es/serveis/increa/base/noticies/noticiesanteriors/2026/SantanderXAwardspremiats/" target="_blank" rel="noopener noreferrer">UJI award</a></div>
-                </div>
-                <figure class="detail">
-                    <div class="voice">
-                        <div class="voice-inner">
-                            <svg viewBox="0 0 360 68" width="360" height="68" aria-hidden="true" id="wave"></svg>
-                            <p id="sample">Could you send me the notes after class?</p>
-                        </div>
-                        <button class="voice-play" type="button" hidden>
-                            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M3 1v14l11-7z"/></svg><span>Play example</span>
-                        </button>
-                    </div>
-                    <figcaption>Illustrative transcript<span>English</span></figcaption>
-                </figure>
-            </article>
-
-            <article class="project-line" id="uji-rover">
-                <div class="project-text">
-                    <h4>UJI Robotics Team<span class="dot">.</span></h4>
-                    <p>We took second place at CEABOT in 2022 and won the ASTI Challenge in 2023.</p>
-                    <p>Our next project was a rover for the European Rover Challenge.</p>
-                    <div class="read-links"><a target="_blank" rel="noopener noreferrer" href="https://ruvid.org/uji-robotics-team-presenta-sus-proyectos-para-2025-entre-los-que-destaca-el-prototipo-de-robot-para-competir-european-rover-challenge/">See the rover</a></div>
-                </div>
-                <figure class="detail">
-                    <div class="project-photo"><img loading="lazy" src="uji-robotics-team.webp" width="1200" height="960" alt="Pau presenting the UJI rover with a microphone in hand"></div>
-                    <figcaption>Rover presentation<span>2025</span></figcaption>
-                </figure>
-            </article>
-
-            <article class="project-line" id="aquatic-robot">
-                <div class="project-text">
-                    <h4>Aquatic waste collection<span class="dot">.</span></h4>
-                    <p>Our team designed an autonomous robot that uses computer vision to locate and collect floating waste.</p>
-                    <p>The project won a Premis Talent award in Castelló in 2023.</p>
-                    <div class="read-links"><a target="_blank" rel="noopener noreferrer" href="https://es.linkedin.com/posts/paumontagutbofi_our-marine-decontamination-aquatic-robot-activity-7070361365240066048-zXIl">Read about the award</a></div>
-                </div>
-                <figure class="detail">
-                    <div class="project-photo"><img loading="lazy" src="premis-talent-2023.webp" width="1200" height="800" alt="Our team receiving the Premis Talent award for the aquatic robot project"></div>
-                    <figcaption>Premis Talent, Castelló<span>2023</span></figcaption>
-                </figure>
-            </article>
-        </div>
     </div>
 </section>
 
@@ -499,7 +438,6 @@
         <div class="detail">
             <h2 class="section-title" id="papers-title">Research<span class="dot">.</span></h2>
             <p class="research-intro">My projects and papers on mobile manipulation and 3D reconstruction.</p>
-            <div class="read-links"><a href="/notes/">Technical notes →</a></div>
         </div>
         <div class="papers-list">
             <div class="paper-item">
@@ -712,7 +650,7 @@
     <div class="footer-inner">
         <div class="footer-text">© <span id="copyright-year">2026</span> <a href="#" class="signature" aria-label="pmb. Pau Montagut Bofi, back to top">pmb<span class="dot">.</span></a></div>
         <div class="footer-links">
-            <a href="/notes/">Technical notes</a>
+            <a href="/notes/">Technical Notes</a>
             <a href="https://github.com/paumontagut" target="_blank" rel="noopener noreferrer">GitHub</a>
             <a href="https://linkedin.com/in/paumontagutbofi" target="_blank" rel="noopener noreferrer">LinkedIn</a>
             <a href="https://x.com/Pau_Montagut" target="_blank" rel="noopener noreferrer">X</a>

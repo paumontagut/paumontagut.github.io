@@ -1,6 +1,7 @@
 /* Load and render the cropped 3DGS data off the main thread. */
 (() => {
     const card=document.querySelector('#cloud');
+    if (!card) return;
     const canvas=card.querySelector('canvas'), cover=card.querySelector('img');
     const commands=card.querySelector('.cloud-actions'), help=card.querySelector('#drag-help');
     const modes=card.querySelectorAll('[data-cloud]');

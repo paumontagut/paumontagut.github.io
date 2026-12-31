@@ -15,8 +15,25 @@ const themeButton = nav.querySelector('.theme-toggle');
 themeButton.setAttribute('aria-pressed', document.documentElement.classList.contains('dark'));
 
 const mobileMenu=matchMedia('(max-width: 700px)');
+const projectMenu=links.querySelector('.project-menu details');
+const projectToggle=projectMenu?.querySelector('summary');
+function closeProjects() { if(projectMenu) projectMenu.open=false; }
+document.addEventListener('focusin',event=>{
+    if(!mobileMenu.matches && !projectMenu?.contains(event.target))closeProjects();
+});
+// Keep incoming bookmarks working after moving projects off the home page.
+function routeProjectBookmark(){
+    if(location.pathname!=='/')return;
+    const hash=location.hash;
+    if(hash==='#cloud')location.replace('/gaussian-splatting/#cloud');
+    else if(['#reconstruction','#adagio','#uji-rover','#aquatic-robot','#other-projects','#other-title'].includes(hash))
+        location.replace('/projects/'+hash);
+}
+window.addEventListener('hashchange',routeProjectBookmark);
+routeProjectBookmark();
 const behindMenu=document.querySelectorAll('body>main,body>footer,.skip-main');
 function setMenu(open) {
+    if (!open) closeProjects();
     if (open && !mobileMenu.matches) return;
     if (nav.classList.contains('nav-open')===open) return;
     document.documentElement.classList.toggle('menu-visible',open);
@@ -29,9 +46,14 @@ function setMenu(open) {
 }
 menuButton.addEventListener('click',()=>setMenu(!nav.classList.contains('nav-open')));
 document.addEventListener('click', event=>{
-    if(!menuButton.contains(event.target)&&nav.classList.contains('nav-open'))setMenu(false);
+    if(projectToggle?.contains(event.target))return;
+    if(!projectMenu?.contains(event.target)||event.target.closest('a'))closeProjects();
+    if(nav.classList.contains('nav-open')&&!menuButton.contains(event.target)&&(!links.contains(event.target)||event.target.closest('a')))setMenu(false);
 },true);
 document.addEventListener('keydown',event=>{
+    if(event.key==='Escape' && projectMenu?.open) {
+        closeProjects();projectToggle.focus({preventScroll:true});return;
+    }
     if(!nav.classList.contains('nav-open'))return;
     if(event.key==='Escape'){
         setMenu(false);menuButton.focus({preventScroll:true});
@@ -231,7 +253,7 @@ updateScroll();
         }
         return;
     }
-    const sectionLinks=[...links.querySelectorAll('a[href^="#"], a[data-section]')];
+    const sectionLinks=[...links.querySelectorAll('a[href^="#"], [data-section]')];
     const sections=sectionLinks.map(a=>document.getElementById(a.dataset.section || a.hash.slice(1)));
     let frame, lastActive;
     function redrawNav(){

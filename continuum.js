@@ -57,7 +57,7 @@ function layout(){
  }else{
   const face=topOf('.portrait-wrap')+.52*extent('.portrait-wrap');
   const film=topOf('#screening'),endFilm=topOf('.result'),bio=topOf('.about-pair');
-  const career=topOf('.history'),projects=topOf('#projects-title'),model=topOf('#cloud');
+  const career=topOf('.history'),projects=topOf('#projects-title');
   const papers=topOf('#papers .section-inner'),news=topOf('.news-strip-head');
   const contact=topOf('#contact'),first=topOf('#contact-title');
   const bottom=topOf('.contact-grid')+extent('.contact-grid'),mid=(first+bottom)*.5;
@@ -88,8 +88,7 @@ function layout(){
   add(.98,projects-.09*(projects-career),.216,.13);
   add(.94,film,.163,phone?.32:.14);
   add(1.02,endFilm,.138,phone?.29:.135);
-  add(.865,model+extent('#cloud')*.6,.175,.185);
-  add(.49,papers-.2*(papers-model),.085,.27);
+  add(.49,papers-.2*(papers-endFilm),.085,.27);
   add(.13,papers+.25*(news-papers),.124,.195);
   add(.36,papers+.76*(news-papers),.061,.12);
   add(.84,news+50,.10,.197,.09);
