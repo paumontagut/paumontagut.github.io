@@ -40,14 +40,30 @@ html.flow nav .project-links a:is(:focus-visible,[aria-current]){background:#fff
     .project-menu [open] .project-links{animation:appearMenu .24s ease-out}
     @keyframes appearMenu{from{opacity:0;transform:translateY(-5px)}}
 }
-#projects .section-inner>.project-head:first-child{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:0 1rem}
-.project-head .section-label{grid-column:1/-1}
-.project-head .browse{font-size:var(--ui);color:#ff986f;display:inline-flex;gap:.45em;align-items:center;min-height:44px;text-decoration:none}
-.project-head .browse:hover{text-decoration:underline}
-#projects .result{padding-bottom:0}
-@media(max-width:700px){
-    #projects .section-inner>.project-head:first-child{display:block}
-    .project-head .browse{margin-top:.55rem}
+/* A single link closes the biography. The demonstration and papers live together. */
+.work-link {
+    display:inline-flex;align-items:center;gap:.55em;min-height:44px;
+    margin-top:clamp(1.5rem,3vw,2.4rem);text-decoration:none;
+    color:var(--black);font:500 clamp(1.05rem,1rem + .35vw,1.35rem)/1.4 Body,sans-serif;
+    letter-spacing:-.025em;
+}
+.work-link span {color:var(--accent);font-size:1.28em}
+.work-link:hover {text-decoration:underline;text-underline-offset:.25em}
+@media (prefers-reduced-motion:no-preference) {
+    .work-link span {transition:transform .28s ease}
+    .work-link:hover span {transform:translateX(.18em)}
+}
+.work-index .flagship {padding-bottom:0}
+.work-index #toyota-hsr .cinema {padding-bottom:clamp(4rem,9vw,8rem)}
+.work-index #papers {
+    padding-inline:0;padding-bottom:0;margin-top:var(--space);
+    border-top:1px solid var(--gray-border);scroll-margin-top:70px;
+}
+.work-index #papers::before {inset-inline:0}
+.work-index :is(#thesis,#drone,#toyota-project,#screening,#papers-title,#hsr-title) {scroll-margin-top:6rem}
+@media (max-width:700px) {
+    .work-index #papers {border-top:0}
+    #about:has(.work-link) {padding-bottom:2.4rem}
 }
 
 /* Fade the light field itself to the document color at the two ends of

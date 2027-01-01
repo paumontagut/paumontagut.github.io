@@ -23,10 +23,12 @@ document.addEventListener('focusin',event=>{
 });
 // Keep incoming bookmarks working after moving projects off the home page.
 function routeProjectBookmark(){
-    if(location.pathname!=='/')return;
+    if(!['/','/index.html'].includes(location.pathname))return;
     const hash=location.hash;
-    if(hash==='#cloud')location.replace('/gaussian-splatting/#cloud');
-    else if(['#reconstruction','#adagio','#uji-rover','#aquatic-robot','#other-projects','#other-title'].includes(hash))
+    if(['#projects','#projects-title'].includes(hash))location.replace('/projects/');
+    else if(hash==='#cloud')location.replace('/gaussian-splatting/#cloud');
+    else if(['#reconstruction','#adagio','#uji-rover','#aquatic-robot','#other-projects','#other-title',
+        '#toyota-hsr','#hsr-title','#screening','#papers','#papers-title','#thesis','#drone'].includes(hash))
         location.replace('/projects/'+hash);
 }
 window.addEventListener('hashchange',routeProjectBookmark);
@@ -237,7 +239,30 @@ updateScroll();
 
 /* Keep the glass navigation light or dark to match the section behind it. */
 (() => {
-    const feature=document.querySelector('#toyota-hsr');
+    const feature=document.querySelector('.work-link');
+    const papers=document.getElementById('papers');
+    if (papers) {
+        const research=links.querySelector('a[href="/projects/#papers"]');
+        const index=links.querySelector('a[href="/projects/"]');
+        let active;
+        function followResearch(){
+            const current=papers.getBoundingClientRect().top<=Math.min(240,innerHeight*.38)
+                || scrollY+innerHeight>=document.documentElement.scrollHeight-2;
+            if(active===current)return;
+            active=current;
+            if(current){
+                projectToggle.removeAttribute('aria-current');
+                index.removeAttribute('aria-current');
+                research.setAttribute('aria-current','location');
+            }else{
+                projectToggle.setAttribute('aria-current','location');
+                index.setAttribute('aria-current','page');
+                research.removeAttribute('aria-current');
+            }
+        }
+        ['pageshow','scroll','resize','hashchange'].forEach(event=>window.addEventListener(event,followResearch,{passive:true}));
+        followResearch();
+    }
     const touch=document.querySelector('.otw');
     if (!feature) {
         const footer=document.querySelector('footer');

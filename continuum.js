@@ -56,9 +56,9 @@ function layout(){
   cloud(.82,170,.62,630,.22);cloud(.08,docH*.56,.39,1000,.065,'ash');
  }else{
   const face=topOf('.portrait-wrap')+.52*extent('.portrait-wrap');
-  const film=topOf('#screening'),endFilm=topOf('.result'),bio=topOf('.about-pair');
-  const career=topOf('.history'),projects=topOf('#projects-title');
-  const papers=topOf('#papers .section-inner'),news=topOf('.news-strip-head');
+  const bio=topOf('.about-pair');
+  const career=topOf('.history'),prizes=topOf('#recognition');
+  const work=topOf('.work-link'),news=topOf('.news-strip-head');
   const contact=topOf('#contact'),first=topOf('#contact-title');
   const bottom=topOf('.contact-grid')+extent('.contact-grid'),mid=(first+bottom)*.5;
   heroH=extent('#intro');upper=bio+min(300,.32*(career-bio));lower=news-140;
@@ -84,17 +84,14 @@ function layout(){
   // on the right before crossing back towards the research section.
   add(phone?.087:.054,bio+.18*(career-bio),.163,phone?.32:.12);
   add(phone?.68:.39,career-.29*(career-bio),.108,.216);
-  add(.91,career+.4*(projects-career),.14,.21);
-  add(.98,projects-.09*(projects-career),.216,.13);
-  add(.94,film,.163,phone?.32:.14);
-  add(1.02,endFilm,.138,phone?.29:.135);
-  add(.49,papers-.2*(papers-endFilm),.085,.27);
-  add(.13,papers+.25*(news-papers),.124,.195);
-  add(.36,papers+.76*(news-papers),.061,.12);
+  add(.91,career+.43*(prizes-career),.14,.21);
+  add(1.02,prizes,.16,phone?.29:.135);
+  add(.78,prizes+.65*(work-prizes),.09,.16);
+  add(.48,work+.28*(news-work),.07,.145);
   add(.84,news+50,.10,.197,.09);
   cloud(phone?0:.18,bio+.48*(career-bio),.58,.85*(career-bio),.125);
-  cloud(.98,projects+220,.52,660,.155,'ash');
-  cloud(.12,papers+160,.56,790,.085,'ember');
+  cloud(.98,prizes,.52,610,.12,'ash');
+  cloud(.12,work,.56,520,.068,'ember');
   cloud(.9,news+50,.56,600,.064,'ash');
   /* The final bend unfurls into individual points and continues underneath
      the quotation. Its opening follows the mailing links, not a viewport. */

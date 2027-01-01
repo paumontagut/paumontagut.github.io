@@ -151,57 +151,7 @@
           "@id": "https://paumontagut.com/#webpage"
         }
       },
-      "mentions": [
-        {
-          "@type": "ScholarlyArticle",
-          "@id": "https://paumontagut.com/per-group-mse-vla/#paper",
-          "name": "Per-Group Error, Not Total MSE: Fine-Tuning Vision-Language-Action Models for 11-DoF Mobile Manipulation",
-          "url": "https://arxiv.org/abs/2606.00253",
-          "mainEntityOfPage": "https://paumontagut.com/per-group-mse-vla/",
-          "author": [
-            {
-              "@id": "https://paumontagut.com/#person"
-            },
-            {
-              "@type": "Person",
-              "name": "Mario García Blasco"
-            },
-            {
-              "@type": "Person",
-              "name": "Tessa Pulli"
-            },
-            {
-              "@type": "Person",
-              "name": "Markus Vincze"
-            }
-          ],
-          "inLanguage": "en"
-        },
-        {
-          "@type": "Thesis",
-          "@id": "https://paumontagut.com/#thesis",
-          "name": "Adapting Vision-Language-Action Models to the Toyota HSR Robot",
-          "author": {
-            "@id": "https://paumontagut.com/#person"
-          },
-          "inSupportOf": "B.Sc. in Robotic Intelligence",
-          "sourceOrganization": {
-            "@type": "CollegeOrUniversity",
-            "name": "Universitat Jaume I",
-            "url": "https://www.uji.es"
-          }
-        },
-        {
-          "@type": "SoftwareSourceCode",
-          "@id": "https://paumontagut.com/#drone",
-          "name": "Autonomous 3D Scene Reconstruction from Simulated Drone Imagery Using 3D Gaussian Splatting",
-          "author": {
-            "@id": "https://paumontagut.com/#person"
-          },
-          "url": "https://paumontagut.com/gaussian-splatting/",
-          "codeRepository": "https://github.com/paumontagut/drone_3dgs_ros2"
-        }
-      ]
+      "relatedLink": "https://paumontagut.com/projects/"
     }
   ]
 }
@@ -220,12 +170,11 @@
     <link rel="stylesheet" href="portrait.css?v=1.3">
     <link rel="stylesheet" href="mobile.css?v=1.3">
     <link rel="stylesheet" href="type.css?v=1.7">
-    <link rel="stylesheet" href="/navigation.css?v=2.3">
+    <link rel="stylesheet" href="/navigation.css?v=2.4">
     <script>document.documentElement.classList.remove('static-nav');</script>
-    <script defer onerror="document.documentElement.classList.add('static-nav')" src="portfolio.js?v=2.0"></script>
-    <script defer src="demo.js?v=1.6"></script>
+    <script defer onerror="document.documentElement.classList.add('static-nav')" src="portfolio.js?v=2.1"></script>
     <script defer src="edition.js?v=1.6"></script>
-    <script defer src="continuum.js?v=2.0"></script>
+    <script defer src="continuum.js?v=2.1"></script>
 </head>
 <body>
 <div id="atmosphere" aria-hidden="true"></div>
@@ -242,7 +191,7 @@
             <li><a href="#about">About</a></li>
             <li class="project-menu">
                 <details>
-                    <summary data-section="projects">Projects</summary>
+                    <summary>Projects</summary>
                     <div class="project-links">
                         <a href="/projects/">All projects</a>
                         <a href="/per-group-mse-vla/">Toyota HSR</a>
@@ -251,7 +200,7 @@
                     </div>
                 </details>
             </li>
-            <li><a href="#papers">Research</a></li>
+            <li><a href="/projects/#papers">Research</a></li>
             <li><a href="/notes/">Technical Notes</a></li>
             <li><a href="news" data-section="news">News</a></li>
             <li><a href="#contact">Contact</a></li>
@@ -360,122 +309,7 @@
                 <li><time datetime="2022">2022</time><span>2nd Place, CEABOT</span></li>
             </ul>
         </div>
-    </div>
-</section>
-
-<!-- Selected projects -->
-<section id="projects" aria-labelledby="projects-title">
-    <div class="section-inner">
-        <div class="project-head">
-            <p class="section-label">Selected work</p>
-            <h2 id="projects-title" class="section-title">Things <em>I’ve built<span class="dot">.</span></em></h2>
-            <a class="browse" href="/projects/">All projects <span aria-hidden="true">→</span></a>
-        </div>
-
-        <!-- Toyota HSR -->
-        <article id="toyota-hsr" aria-labelledby="hsr-title">
-            <div class="cinema">
-                <div class="stage-head">
-                    <p class="hsr-credit">Toyota HSR at TU Wien</p>
-                    <h3 id="hsr-title">Put the plate <em>in the microwave<span class="dot">.</span></em></h3>
-                </div>
-                <div class="screening" id="screening" data-camera="all">
-                    <video src="hsr-microwave.mp4" poster="hsr-first.webp" muted playsinline controls preload="none" id="hsr-video" width="720" height="208" aria-label="Toyota HSR demonstration" aria-describedby="film-summary">
-                        <a href="hsr-microwave.mp4">View the 39-second demo</a>
-                    </video>
-                    <div class="viewfinder" hidden>
-                        <div class="feeds" aria-hidden="true">
-                            <canvas width="258" height="192" data-feed="room"></canvas>
-                            <canvas width="258" height="192" data-feed="head"></canvas>
-                            <canvas width="144" height="192" data-feed="hand"></canvas>
-                        </div>
-                        <button aria-describedby="film-summary" class="film-toggle" aria-label="Play demonstration" type="button" aria-controls="hsr-video">
-                            <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4c0-1.3.8-1.8 2-1.1l13 8c1 .6 1 1.6 0 2.2l-13 8C6.8 21.8 6 21.3 6 20z"/></svg>
-                            <svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="5" height="18" rx="1"/><rect x="14" y="3" width="5" height="18" rx="1"/></svg>
-                            <svg class="replay-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5A8 8 0 1 1 4.5 10M12 1 8 5l4 4" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                        </button>
-                    </div>
-                    <div class="playback" hidden>
-                        <div class="controls">
-                            <div class="lenses" role="group" aria-label="Camera view">
-                                <button data-camera="all" type="button" aria-pressed="true">All views</button>
-                                <button data-camera="room" type="button" aria-pressed="false">Room</button>
-                                <button data-camera="head" type="button" aria-pressed="false">Head</button>
-                                <button data-camera="hand" type="button" aria-pressed="false">Hand</button>
-                            </div>
-                            <div class="counter"><span id="elapsed">0:00</span><span class="slash"> / </span>0:39</div>
-                        </div>
-                        <div class="timeline">
-                            <input type="range" min="0" max="39" step="0.1" value="0" id="scrub" aria-label="Seek through the demonstration" aria-controls="hsr-video">
-                            <div class="chapters" role="group" aria-label="Jump to a step">
-                                <button type="button" data-time="0" aria-current="step">Open</button>
-                                <button type="button" data-time="12.7" data-start-src="hsr-pick-up.mp4">Pick up</button>
-                                <button type="button" data-time="23.7" data-start-src="hsr-place.mp4">Place</button>
-                                <button type="button" data-time="34.7" data-start-src="hsr-close.mp4">Close</button>
-                            </div>
-                        </div>
-                    </div>
-                    <p class="sr-only" id="film-summary">The robot opens the microwave, grips a yellow plate, lifts it onto the turntable and closes the door. The room, head and gripper cameras show the same trial.</p>
-                    <p class="footnote">Highlights from one trial at 2× speed</p>
-                </div>
-            </div>
-            <div class="result">
-                <div>
-                    <h4>First place out of 36 teams<span class="dot">.</span></h4>
-                    <p class="venue">ICRA 2026 VLA Pipeline Competition</p>
-                </div>
-                <div class="result-copy">
-                    <p>Our team achieved a 60% success rate across six tasks with the Toyota HSR.</p>
-                    <div class="read-links"><a href="/per-group-mse-vla/">Explore the Toyota HSR project</a></div>
-                </div>
-            </div>
-        </article>
-
-    </div>
-</section>
-
-<!-- Research -->
-<section class="papers-section" id="papers" aria-labelledby="papers-title">
-    <div class="section-inner">
-        <div class="detail">
-            <h2 class="section-title" id="papers-title">Research<span class="dot">.</span></h2>
-            <p class="research-intro">My projects and papers on mobile manipulation and 3D reconstruction.</p>
-        </div>
-        <div class="papers-list">
-            <div class="paper-item">
-                <div class="paper-year">2026</div>
-                <div class="paper-content">
-                    <h3><a href="https://arxiv.org/abs/2606.00253" target="_blank" rel="noopener noreferrer">Per-Group Error, Not Total MSE: Fine-Tuning Vision-Language-Action Models for 11-DoF Mobile Manipulation</a></h3>
-                    <div class="paper-authors">Pau Montagut Bofi, Mario García Blasco, Tessa Pulli, Markus Vincze</div>
-                    <div class="paper-venue">ICRA 2026 Workshop "From Data to Decisions: VLA Pipelines for Real Robots" (poster)</div>
-                    <div class="paper-links">
-                        <a href="/per-group-mse-vla/">Project</a>
-                        <a href="https://arxiv.org/abs/2606.00253" target="_blank" rel="noopener noreferrer">arXiv</a>
-                    </div>
-                </div>
-            </div>
-            <div class="paper-item" id="thesis">
-                <div class="paper-year">2026</div>
-                <div class="paper-content">
-                    <h3>Adapting Vision-Language-Action Models to the Toyota HSR Robot</h3>
-                    <div class="paper-authors">Pau Montagut Bofi</div>
-                    <p class="paper-venue">Bachelor’s thesis at Universitat Jaume I, completed at TU Wien’s V4R Lab.</p>
-                    <p class="thesis-grade">Grade <strong>10/10</strong></p>
-                </div>
-            </div>
-            <div class="paper-item" id="drone">
-                <div class="paper-year">2025</div>
-                <div class="paper-content">
-                    <h3><a href="/gaussian-splatting/">Autonomous 3D Scene Reconstruction from Simulated Drone Imagery Using 3D Gaussian Splatting</a></h3>
-                    <div class="paper-authors">Pau Montagut Bofi</div>
-                    <div class="paper-venue">Universitat Jaume I</div>
-                    <div class="paper-links">
-                        <a href="/gaussian-splatting/">Project</a>
-                        <a href="https://github.com/paumontagut/drone_3dgs_ros2" target="_blank" rel="noopener noreferrer">Code</a>
-                    </div>
-                </div>
-            </div>
-        </div>
+        <a class="work-link" href="/projects/">View projects and research <span aria-hidden="true">→</span></a>
     </div>
 </section>
 
