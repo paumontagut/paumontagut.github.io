@@ -1,3 +1,16 @@
+// Reset only a reload. Leave direct links and Back/Forward to the browser.
+if (performance.getEntriesByType('navigation')[0]?.type === 'reload') {
+    history.scrollRestoration = 'manual';
+    if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
+    const startAtTop = () => window.scrollTo({top: 0, left: 0, behavior: 'instant'});
+    startAtTop();
+    // WebKit can still apply the original fragment when the page finishes loading.
+    window.addEventListener('pageshow', () => requestAnimationFrame(() => {
+        startAtTop();
+        history.scrollRestoration = 'auto';
+    }), {once: true});
+}
+
 // Keep the canonical links on GitHub Pages and allow opening the ZIP offline.
 if (location.protocol === 'file:') {
     for (const link of document.querySelectorAll('a[href]')) {
